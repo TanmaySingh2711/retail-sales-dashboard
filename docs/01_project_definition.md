@@ -42,7 +42,7 @@ Planned period: 1 January 2024 to 31 December 2025.
 3. There is one currency, INR.
 4. There are no product returns.
 5. Targets are set per store per month, and for sales only. There are no profit targets or product targets.
-6. A year means a calendar year, January to December. It is not the Indian financial year, April to March.
+6. A year means a calendar year, January to December. Many Indian companies report by financial year, April to March, but this project does not.
 7. Every store is open for the full two years, so each store's 2025 can be compared fairly with its 2024.
 8. Weekend means Saturday and Sunday.
 
@@ -260,3 +260,14 @@ The status uses the exact value, not the rounded value. For example, 99.96% is C
 - Slicers: year, month, region, category
 
 All pages will open with 2025 selected, so that the YoY comparison is visible.
+
+## 4. Settled decisions
+
+These decisions were confirmed at the start of Objective 2.
+
+| No. | Decision | Reason or note |
+|---|---|---|
+| 1 | The year is the calendar year, January to December. | Many Indian companies report from April to March, so this must be stated clearly when the report is shown. |
+| 2 | All stores are open for the full two years. | Each store's 2025 can be compared fairly with its 2024. |
+| 3 | The project folder is kept outside OneDrive. | This avoids sync conflicts and keeps the Windows username out of saved paths. |
+| 4 | Average Daily Sales is accepted as the 13th KPI. The discount levels (question 11) and the "high sales" and "low margin" cut-offs (question 9) are also accepted. | The definitions are in sections 2.3 and 3.1. |

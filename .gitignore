@@ -1,0 +1,28 @@
+# Temporary and backup files
+*.tmp
+*.bak
+~$*
+
+# Files created by Windows and macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editor and personal tool settings
+.vscode/
+.claude/settings.local.json
+
+# Secrets and credential files
+.env
+.env.*
+credentials.*
+secrets.*
+*.pem
+*.key
+
+# Do not add .pbix or .csv here. The project needs them.

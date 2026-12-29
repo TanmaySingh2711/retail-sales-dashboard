@@ -1,0 +1,21 @@
+﻿store_id,store_name,region,state,city,store_type
+S01,Delhi Riverside,North,Delhi,Delhi,Flagship
+S02,Delhi Garden Lane,North,Delhi,Delhi,Standard
+S03,Jaipur Pink Arcade,north,Rajasthan,Jaipur,Standard
+S04,Lucknow Old Bridge,North,Uttar Pradesh,Lucknow,Standard
+S05,Chandigarh Green Square,North,Chandigarh,Chandigarh,Express
+S06,Bengaluru Lake View,South,Karnataka,Bengaluru,Flagship
+S07,Bengaluru Hill Road,South,Karnataka,Bangalore,Standard
+S08,Bengaluru Tech Corner,South,Karnataka,Bengaluru,Express
+S09,Chennai Sea Breeze,South,Tamil Nadu,Chennai,Standard
+S10,Chennai Temple Street,South,Tamil Nadu,Chennai,Express
+S11,Hyderabad Pearl Plaza,South,Telangana,Hyderabad,Standard
+S12,Hyderabad Rock Garden,South,Telangana,Hyderabad,Express
+S13,Kolkata River Gate,East,West Bengal,Kolkata,Flagship
+S14,Kolkata Tram Corner,EAST,West Bengal,Kolkata,Express
+S15,Bhubaneswar Lotus Point,East,Odisha,Bhubaneswar,Standard
+S16,Mumbai Harbour Point,West,Maharashtra,Mumbai,Express
+S17,Mumbai Palm Avenue,West,Maharashtra,Bombay,Flagship
+S18,Pune Banyan Square,West,Maharashtra,Pune,Standard
+S19,Pune Station Side,West,Maharashtra,Pune,Express
+S20,Ahmedabad Kite Market,West,Gujarat,Ahmedabad,Standard

@@ -33,21 +33,36 @@ retail-sales-dashboard/
 |-- .claude/
 |   `-- settings.json               Safety rules for the AI assistant
 |-- data/
-|   `-- raw/                        CSV files (Objective 3 onwards)
+|   `-- raw/                        Raw CSV files with deliberate problems
+|       |-- products.csv
+|       |-- sales.csv
+|       |-- stores.csv
+|       `-- targets.csv
 |-- docs/
 |   |-- 01_project_definition.md    Business questions and KPIs
-|   `-- 02_environment_setup.md     This file
-|-- images/                         Screenshots of the report
+|   |-- 02_environment_setup.md     This file
+|   |-- 03_data_design.md           Data dictionary, problems and reference totals
+|   `-- 04_power_query_cleaning.md  Cleaning rules and check results
+|-- images/                         Screenshots for the README
+|   `-- power_query_steps.png
 |-- powerbi/
 |   `-- retail_sales_dashboard.pbix The Power BI report
-|-- scripts/                        Python script that creates the data
+|-- powerquery/                     Power Query code, one file per query
+|   |-- pDataFolder.pq
+|   |-- Sales_Raw.pq, Products_Raw.pq, Stores_Raw.pq, Targets_Raw.pq
+|   |-- Products.pq, Stores.pq, Targets.pq
+|   |-- Sales_Clean.pq, Sales.pq, Sales_Rejected.pq
+|   `-- Data_Check.pq
+|-- scripts/
+|   |-- generate_data.py            Creates the raw CSV files
+|   `-- verify_raw_data.py          Checks the files and prints reference totals
 |-- .gitattributes                  How Git treats .csv and .pbix files
 |-- .gitignore                      Files that Git must not track
 |-- CLAUDE.md                       Project rules
 `-- README.md                       Short introduction
 ```
 
-Git does not track empty folders, so `data/raw`, `images` and `scripts` hold an empty `.gitkeep` file until they have real files.
+Git does not track empty folders, so an empty `.gitkeep` file was used in new folders. The one in `images` is no longer needed.
 
 ## 4. What each Power BI view is for
 

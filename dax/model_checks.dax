@@ -1,0 +1,101 @@
+// Model checks for DAX query view. It does not create any measures.
+// All 8 checks are shown in one table, so that one copy is enough.
+// Net sales of a row = quantity * unit_price - discount_amount
+
+DEFINE
+    // Check 1: row counts, and proof that the Date table has no gaps
+    VAR Check1 =
+        UNION(
+            ROW("@Sort", 1, "@Item", "Rows: Sales", "@Count", COUNTROWS(Sales)),
+            ROW("@Sort", 2, "@Item", "Rows: Targets", "@Count", COUNTROWS(Targets)),
+            ROW("@Sort", 3, "@Item", "Rows: Products", "@Count", COUNTROWS(Products)),
+            ROW("@Sort", 4, "@Item", "Rows: Stores", "@Count", COUNTROWS(Stores)),
+            ROW("@Sort", 5, "@Item", "Rows: Date", "@Count", COUNTROWS('Date')),
+            ROW("@Sort", 6, "@Item", "Date: different dates", "@Count", DISTINCTCOUNT('Date'[Date])),
+            ROW("@Sort", 7, "@Item", "Date: days from first to last", "@Count",
+                DATEDIFF(MIN('Date'[Date]), MAX('Date'[Date]), DAY) + 1)
+        )
+
+    // Check 2: uses Stores > Sales and Stores > Targets
+    VAR Check2 =
+        SUMMARIZECOLUMNS(
+            Stores[Region],
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount]),
+            "@Target", SUM(Targets[sales_target])
+        )
+
+    // Check 3: uses Products > Sales
+    VAR Check3 =
+        SUMMARIZECOLUMNS(
+            Products[Category],
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount])
+        )
+
+    // Check 4: uses Date > Sales and Date > Targets
+    VAR Check4 =
+        SUMMARIZECOLUMNS(
+            'Date'[Year Month Key],
+            'Date'[Year Month],
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount]),
+            "@Target", SUM(Targets[sales_target])
+        )
+
+    // Check 5: tests both calculated columns
+    VAR Check5 =
+        SUMMARIZECOLUMNS(
+            Sales[Discount Level Order],
+            Sales[Discount Level],
+            "@Count", COUNTROWS(Sales),
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount])
+        )
+
+    // Check 6: number of days and net sales
+    VAR Check6 =
+        SUMMARIZECOLUMNS(
+            'Date'[Day Type],
+            "@Count", COUNTROWS('Date'),
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount])
+        )
+
+    // Check 7: rows without a match. RELATED follows the relationship. + 0 shows 0 and not a blank
+    VAR Check7 =
+        UNION(
+            ROW("@Sort", 1, "@Item", "Sales without Products", "@Count",
+                COUNTROWS(FILTER(Sales, ISBLANK(RELATED(Products[product_id])))) + 0),
+            ROW("@Sort", 2, "@Item", "Sales without Stores", "@Count",
+                COUNTROWS(FILTER(Sales, ISBLANK(RELATED(Stores[store_id])))) + 0),
+            ROW("@Sort", 3, "@Item", "Sales without Date", "@Count",
+                COUNTROWS(FILTER(Sales, ISBLANK(RELATED('Date'[Date])))) + 0),
+            ROW("@Sort", 4, "@Item", "Targets without Stores", "@Count",
+                COUNTROWS(FILTER(Targets, ISBLANK(RELATED(Stores[store_id])))) + 0),
+            ROW("@Sort", 5, "@Item", "Targets without Date", "@Count",
+                COUNTROWS(FILTER(Targets, ISBLANK(RELATED('Date'[Date])))) + 0)
+        )
+
+    // Check 8: grand totals
+    VAR Check8 =
+        ROW(
+            "@Net", SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount]),
+            "@Target", SUM(Targets[sales_target])
+        )
+
+EVALUATE
+    UNION(
+        SELECTCOLUMNS(Check1, "Check", 1, "Sort", [@Sort], "Item", [@Item],
+            "Count", [@Count], "Net Sales", BLANK(), "Sales Target", BLANK()),
+        SELECTCOLUMNS(Check2, "Check", 2, "Sort", 0, "Item", Stores[Region],
+            "Count", BLANK(), "Net Sales", [@Net], "Sales Target", [@Target]),
+        SELECTCOLUMNS(Check3, "Check", 3, "Sort", 0, "Item", Products[Category],
+            "Count", BLANK(), "Net Sales", [@Net], "Sales Target", BLANK()),
+        SELECTCOLUMNS(Check4, "Check", 4, "Sort", 'Date'[Year Month Key], "Item", 'Date'[Year Month],
+            "Count", BLANK(), "Net Sales", [@Net], "Sales Target", [@Target]),
+        SELECTCOLUMNS(Check5, "Check", 5, "Sort", Sales[Discount Level Order], "Item", Sales[Discount Level],
+            "Count", [@Count], "Net Sales", [@Net], "Sales Target", BLANK()),
+        SELECTCOLUMNS(Check6, "Check", 6, "Sort", 0, "Item", 'Date'[Day Type],
+            "Count", [@Count], "Net Sales", [@Net], "Sales Target", BLANK()),
+        SELECTCOLUMNS(Check7, "Check", 7, "Sort", [@Sort], "Item", [@Item],
+            "Count", [@Count], "Net Sales", BLANK(), "Sales Target", BLANK()),
+        SELECTCOLUMNS(Check8, "Check", 8, "Sort", 0, "Item", "Grand total",
+            "Count", BLANK(), "Net Sales", [@Net], "Sales Target", [@Target])
+    )
+ORDER BY [Check], [Sort], [Item]

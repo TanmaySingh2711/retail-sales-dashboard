@@ -38,12 +38,18 @@ retail-sales-dashboard/
 |       |-- sales.csv
 |       |-- stores.csv
 |       `-- targets.csv
+|-- dax/                            DAX code used in the model
+|   |-- calculated_columns.dax      Discount Level and its sort order
+|   |-- date_table.dax              The Date table
+|   `-- model_checks.dax            Checks for DAX query view
 |-- docs/
 |   |-- 01_project_definition.md    Business questions and KPIs
 |   |-- 02_environment_setup.md     This file
 |   |-- 03_data_design.md           Data dictionary, problems and reference totals
-|   `-- 04_power_query_cleaning.md  Cleaning rules and check results
+|   |-- 04_power_query_cleaning.md  Cleaning rules and check results
+|   `-- 05_data_model.md            Tables, relationships and model checks
 |-- images/                         Screenshots for the README
+|   |-- data_model.png
 |   `-- power_query_steps.png
 |-- powerbi/
 |   `-- retail_sales_dashboard.pbix The Power BI report
@@ -55,6 +61,7 @@ retail-sales-dashboard/
 |   `-- Data_Check.pq
 |-- scripts/
 |   |-- generate_data.py            Creates the raw CSV files
+|   |-- reference_totals.py         Reference totals for the data model
 |   `-- verify_raw_data.py          Checks the files and prints reference totals
 |-- .gitattributes                  How Git treats .csv and .pbix files
 |-- .gitignore                      Files that Git must not track

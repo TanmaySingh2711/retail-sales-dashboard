@@ -27,6 +27,8 @@ let
         ){[raw_value = [category]]}[clean_value]),
     RemovedOldCategory = Table.RemoveColumns(AddedCleanCategory, {"category"}),
     RenamedCategory = Table.RenameColumns(RemovedOldCategory, {{"category_clean", "category"}}),
-    SetTypes = Table.TransformColumnTypes(RenamedCategory, {{"product_id", type text}, {"product_name", type text}, {"category", type text}})
+    SetTypes = Table.TransformColumnTypes(RenamedCategory, {{"product_id", type text}, {"product_name", type text}, {"category", type text}}),
+    // Power BI added this step when the columns were renamed in the model
+    #"Renamed Columns" = Table.RenameColumns(SetTypes, {{"product_name", "Product"}, {"category", "Category"}})
 in
-    SetTypes
+    #"Renamed Columns"

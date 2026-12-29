@@ -39,6 +39,8 @@ let
             {"city", type text},
             {"store_type", type text}
         }
-    )
+    ),
+    // Power BI added this step when the columns were renamed in the model
+    #"Renamed Columns" = Table.RenameColumns(SetTypes, {{"city", "City"}, {"store_name", "Store"}, {"region", "Region"}, {"state", "State"}, {"store_type", "Store Type"}})
 in
-    SetTypes
+    #"Renamed Columns"

@@ -15,13 +15,14 @@ let
     CountDistinct = (rows as table, column as text) as number =>
         Table.RowCount(Table.Distinct(Table.SelectColumns(rows, {column}))),
 
-    // Count the raw rows whose value was changed by the cleaning
-    CountChanged = (raw as table, clean as table, key as text, column as text) as number =>
+    // Count the raw rows whose value was changed by the cleaning.
+    // The clean column can have a new name, such as Category for category
+    CountChanged = (raw as table, clean as table, key as text, rawColumn as text, cleanColumn as text) as number =>
         let
             Joined = Table.NestedJoin(Table.Distinct(raw), {key}, clean, {key}, "clean_row", JoinKind.LeftOuter),
             Changed = Table.SelectRows(
                 Joined,
-                each Record.Field(_, column) <> Record.Field([clean_row]{0}, column)
+                each Record.Field(_, rawColumn) <> Record.Field([clean_row]{0}, cleanColumn)
             )
         in
             Table.RowCount(Changed),
@@ -70,11 +71,11 @@ let
         {"1.05", "Raw sales: negative quantity", 50, CountRows(UniqueRawSales, each Text.StartsWith([quantity], "-"))},
         {"1.06", "Raw sales: price as text", 150, CountRows(UniqueRawSales, each Text.StartsWith([unit_price], "#(20B9)"))},
         {"1.07", "Raw sales: unknown store_id", 40, CountRows(UniqueRawSales, each not List.Contains(StoreIds, [store_id]))},
-        {"1.08", "Raw products: category spelling", 6, CountChanged(Products_Raw, Products, "product_id", "category")},
-        {"1.09", "Raw products: spaces in name", 5, CountChanged(Products_Raw, Products, "product_id", "product_name")},
+        {"1.08", "Raw products: category spelling", 6, CountChanged(Products_Raw, Products, "product_id", "category", "Category")},
+        {"1.09", "Raw products: spaces in name", 5, CountChanged(Products_Raw, Products, "product_id", "product_name", "Product")},
         {"1.10", "Raw products: exact duplicates", 2, CountDuplicates(Products_Raw)},
-        {"1.11", "Raw stores: old city name", 2, CountChanged(Stores_Raw, Stores, "store_id", "city")},
-        {"1.12", "Raw stores: region letter case", 2, CountChanged(Stores_Raw, Stores, "store_id", "region")},
+        {"1.11", "Raw stores: old city name", 2, CountChanged(Stores_Raw, Stores, "store_id", "city", "City")},
+        {"1.12", "Raw stores: region letter case", 2, CountChanged(Stores_Raw, Stores, "store_id", "region", "Region")},
         {"1.13", "Raw targets: month like Jan-2024", 48, CountRows(UniqueRawTargets, each Text.Length([target_month]) = 8)},
         {"1.14", "Raw targets: thousands separators", 20, CountRows(UniqueRawTargets, each Text.Contains([sales_target], ","))},
         {"1.15", "Raw targets: exact duplicates", 4, CountDuplicates(Targets_Raw)},
@@ -111,9 +112,9 @@ let
         {"16.2", "Products: empty cells", 0, CountEmpty(Products)},
         {"16.3", "Stores: empty cells", 0, CountEmpty(Stores)},
         {"16.4", "Targets: empty cells", 0, CountEmpty(Targets)},
-        {"17.1", "Number of categories", 8, CountDistinct(Products, "category")},
-        {"17.2", "Number of regions", 4, CountDistinct(Stores, "region")},
-        {"17.3", "Number of cities", 12, CountDistinct(Stores, "city")}
+        {"17.1", "Number of categories", 8, CountDistinct(Products, "Category")},
+        {"17.2", "Number of regions", 4, CountDistinct(Stores, "Region")},
+        {"17.3", "Number of cities", 12, CountDistinct(Stores, "City")}
     },
 
     // ---------- Result ----------

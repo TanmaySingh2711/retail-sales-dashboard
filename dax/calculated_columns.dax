@@ -1,0 +1,31 @@
+// Two calculated columns in the Sales table.
+// Create them one at a time. Copy from the column name to the last bracket.
+
+// ---------- Column 1 ----------
+
+Discount Level =
+VAR GrossSales = Sales[quantity] * Sales[unit_price]
+VAR DiscountPercent = ROUND(DIVIDE(Sales[discount_amount], GrossSales) * 100, 1)
+RETURN
+    SWITCH(
+        TRUE(),
+        DiscountPercent = 0, "No discount",
+        DiscountPercent <= 10, "Up to 10%",
+        DiscountPercent <= 20, "Above 10% to 20%",
+        "Above 20%"
+    )
+
+// ---------- Column 2 ----------
+
+Discount Level Order =
+// Do not use Discount Level here. Sorting would give a circular dependency error
+VAR GrossSales = Sales[quantity] * Sales[unit_price]
+VAR DiscountPercent = ROUND(DIVIDE(Sales[discount_amount], GrossSales) * 100, 1)
+RETURN
+    SWITCH(
+        TRUE(),
+        DiscountPercent = 0, 1,
+        DiscountPercent <= 10, 2,
+        DiscountPercent <= 20, 3,
+        4
+    )

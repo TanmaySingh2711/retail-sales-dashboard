@@ -327,6 +327,13 @@
               }
             }
           }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
+          }
         ]
       }
     },
@@ -445,6 +452,13 @@
               }
             }
           }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
+          }
         ]
       }
     },
@@ -503,6 +517,13 @@
                 "color": "#1F2937"
               }
             }
+          }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
           }
         ]
       }
@@ -563,6 +584,13 @@
               }
             }
           }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
+          }
         ]
       }
     },
@@ -621,6 +649,29 @@
                 "color": "#1F2937"
               }
             }
+          }
+        ],
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "spacing": [
+          {
+            "customizeSpacing": true,
+            "spaceAbovePlotArea": 4,
+            "spaceBelowSubTitle": 4
+          }
+        ],
+        "actionButtonSection": [
+          {
+            "show": false
           }
         ]
       }

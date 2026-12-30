@@ -2,7 +2,7 @@
 
 > **Status: built and checked.** The 4 pages are in `powerbi/retail_sales_dashboard.pbix`.
 >
-> **How it was built:** Claude (an AI assistant) designed the pages and wrote the theme, the helper measures and the page files in a Power BI project copy (`.pbip`). The project owner opened the pages in Power BI Desktop, tested them and saved the report as `.pbix`.
+> **How it was built:** Claude (an AI assistant) designed the pages and wrote the theme, the helper measures and the page files in a Power BI project copy (`.pbip`) that is not part of this repository. The project owner opened the pages in Power BI Desktop, tested them and saved the report as `.pbix`.
 
 ## 1. Pages
 
@@ -26,10 +26,10 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 | Card | Profit Margin % | Profit Margin % | - | 436, 124 | 198 x 76 |
 | Card | Total Bills | Total Bills | - | 646, 124 | 198 x 76 |
 | Card | Average Bill Value | Average Bill Value | - | 856, 124 | 198 x 76 |
-| Card | YoY Growth % | YoY Growth % | - | 1066, 124 | 198 x 76 |
+| Card | YoY Growth % | Growth Card Value | - | 1066, 124 | 198 x 76 |
 | Line chart | Net Sales and Gross Profit by Month (₹ million) | X: Year Month. Y: Net Sales, Gross Profit | Year Month, ascending | 16, 208 | 1248 x 228 |
 | Clustered column chart | Net Sales by Month: Selected Year and Last Year (₹ million) | X: Month. Y: Net Sales LY, Net Sales. Tooltip: YoY Growth % | Month, ascending | 16, 448 | 618 x 234 |
-| Line chart | Year-to-Date Net Sales: Selected Year and Last Year (₹ million) | X: Month. Y: Net Sales YTD, Net Sales YTD LY. Tooltip: YTD Growth % | Month, ascending | 646, 448 | 618 x 234 |
+| Line chart | Year-to-Date Net Sales: Selected Year and Last Year (₹ million) | X: Month. Y: Net Sales YTD LY, Net Sales YTD. Tooltip: YTD Growth % | Month, ascending | 646, 448 | 618 x 234 |
 
 - Net Sales and Gross Profit by Month (₹ million): Subtitle: All 24 months. The Year and Month slicers do not change this chart.
 - Net Sales by Month: Selected Year and Last Year (₹ million): Subtitle: The Month slicer does not change this chart.
@@ -52,7 +52,7 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 | Card | Net Sales | Net Sales | - | 16, 124 | 303 x 76 |
 | Card | Gross Profit | Gross Profit | - | 331, 124 | 303 x 76 |
 | Card | Profit Margin % | Profit Margin % | - | 646, 124 | 303 x 76 |
-| Card | YoY Growth % | YoY Growth % | - | 961, 124 | 303 x 76 |
+| Card | YoY Growth % | Growth Card Value | - | 961, 124 | 303 x 76 |
 | Clustered bar chart | Net Sales by Store (₹ million) | Y: Store. X: Net Sales. Tooltip: Gross Profit, Profit Margin %, Target Achievement % | Net Sales, descending | 16, 208 | 408 x 474 |
 | Clustered bar chart | Net Sales Growth by Store vs Last Year (%) | Y: Store. X: YoY Growth %. Tooltip: Net Sales, Net Sales LY | YoY Growth %, descending | 436, 208 | 408 x 474 |
 | Clustered bar chart | Net Sales by Region, State, City and Store (₹ million) | Y: Location hierarchy. X: Net Sales. Tooltip: Profit Margin %, Target Achievement % | Net Sales, descending | 856, 208 | 408 x 270 |
@@ -79,14 +79,14 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 | Card | Net Sales | Net Sales | - | 196, 124 | 168 x 76 |
 | Card | Target Gap | Target Gap | - | 376, 124 | 168 x 76 |
 | Card | Target Achievement % | Target Achievement % | - | 556, 124 | 168 x 76 |
-| Card | Store Months Met | Store Months Met | - | 736, 124 | 168 x 76 |
-| Card | Store Months Close | Store Months Close | - | 916, 124 | 168 x 76 |
-| Card | Store Months Missed | Store Months Missed | - | 1096, 124 | 168 x 76 |
-| Matrix | Target Achievement by Store and Month (%) | Rows: Store. Columns: Month. Values: Target Achievement % | Store, ascending | 16, 208 | 914 x 474 |
-| Line and clustered column chart | Net Sales and Target (₹ million) | X: Month. Columns: Net Sales. Line: Sales Target. Tooltip: Target Gap, Target Achievement % | Month, ascending | 942, 208 | 322 x 310 |
-| Text box | - | "Legend: Met 100% or more, Close 90% to below 100%, Missed below 90%. Colours use the exact value, before rounding. Targets are set per store per full month. They are not available by product, category or day." | - | 942, 530 | 322 x 152 |
+| Card | Store Months Met | Met Count | - | 736, 124 | 168 x 76 |
+| Card | Store Months Close | Close Count | - | 916, 124 | 168 x 76 |
+| Card | Store Months Missed | Missed Count | - | 1096, 124 | 168 x 76 |
+| Matrix | Target Achievement by Store and Month (%), Lowest First | Rows: Store. Columns: Month. Values: Target Achievement % | Target Achievement % for the year, ascending | 16, 208 | 924 x 474 |
+| Line and clustered column chart | Net Sales and Target (₹ million) | X: Month. Columns: Net Sales. Line: Sales Target. Tooltip: Target Gap, Target Achievement % | Month, ascending | 952, 208 | 312 x 310 |
+| Text box | - | "Legend: Met 100% or more, Close 90% to below 100%, Missed below 90%. Colours use the exact value, before rounding. Targets are set per store per full month. They are not available by product, category or day." | - | 952, 530 | 312 x 152 |
 
-- Target Achievement by Store and Month (%): Background: Status Color. The legend is in the text box on the right.
+- Target Achievement by Store and Month (%), Lowest First: Background: Status Color. The legend is in the text box on the right.
 
 ### Page 4: Product and Profit
 
@@ -108,15 +108,15 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 | Card | Discount % | Discount % | - | 772, 124 | 240 x 76 |
 | Card | Units Sold | Units Sold | - | 1024, 124 | 240 x 76 |
 | Scatter chart | Net Sales (₹ million) and Profit Margin (%) by Category | Values: Category. X: Net Sales. Y: Profit Margin %. Tooltip: Category Flag, Gross Profit | - | 16, 208 | 520 x 474 |
-| Clustered column chart | Profit Margin by Discount Level (%) | X: Discount Level. Y: Profit Margin %. Tooltip: Net Sales, Discount % | Discount Level, ascending | 548, 510 | 352 x 172 |
-| Clustered column chart | Average Daily Sales by Day Type (₹) | X: Day Type. Y: Average Daily Sales | Day Type, ascending | 912, 510 | 352 x 172 |
 | Clustered bar chart | Top 10 Products by Gross Profit (₹ K) | Y: Product. X: Gross Profit. Tooltip: Units Sold, Profit Margin % | Gross Profit, descending | 548, 208 | 352 x 290 |
 | Clustered bar chart | Bottom 10 Products by Gross Profit (₹ K) | Y: Product. X: Gross Profit. Tooltip: Units Sold, Profit Margin % | Gross Profit, ascending | 912, 208 | 352 x 290 |
+| Clustered column chart | Profit Margin by Discount Level (%) | X: Discount Level. Y: Profit Margin %. Tooltip: Net Sales, Discount % | Discount Level, ascending | 548, 510 | 352 x 172 |
+| Clustered column chart | Average Daily Sales by Day Type (₹ K) | X: Day Type. Y: Average Daily Sales | Day Type, ascending | 912, 510 | 352 x 172 |
 
-- Net Sales (₹ million) and Profit Margin (%) by Category: Subtitle: Dashed lines: averages. Red: high sales, low margin. Category slicer does not apply. Colour: Category Color. The Category slicer does not change this chart.
-- Average Daily Sales by Day Type (₹): No year-over-year growth here.
+- Net Sales (₹ million) and Profit Margin (%) by Category: Subtitle: Red: high sales, low margin. Category slicer does not apply. Colour: Category Color. Dotted lines: average category sales and company margin. The Category slicer does not change this chart.
 - Top 10 Products by Gross Profit (₹ K): Filter: Top 10 by Gross Profit
-- Bottom 10 Products by Gross Profit (₹ K): Filter: Bottom 10 by Gross Profit. Colour: Profit Color, red for a loss.
+- Bottom 10 Products by Gross Profit (₹ K): Filter: Bottom 10 by Gross Profit. The subtitle explains why a product can be in both lists. Colour: Profit Color, red for a loss.
+- Average Daily Sales by Day Type (₹ K): No year-over-year growth here.
 
 ### The same frame on every page
 
@@ -154,9 +154,11 @@ The margin is 16 on the left and right, and the space between visuals is 12.
 | Use | Colour |
 |---|---|
 | Main colour: this year, sales, profit | Dark blue #1F3A5F |
-| Accent: second measure, growth | Teal #0F766E |
+| Growth | Teal #0F766E |
+| Gross profit line on the Executive Overview page | Medium blue #5B7FA6 |
 | Last year and less important data | Grey #8A94A3 |
 | Decline, loss, and high sales with low margin | Red #B42318 |
+| Growth card without last year | Dark grey #5B6675 |
 | Status Met | Light green #C6E7CF |
 | Status Close | Light amber #FFE3A3 |
 | Status Missed | Light red #F6C1BC |
@@ -169,7 +171,8 @@ The margin is 16 on the left and right, and the space between visuals is 12.
 
 - Font: Segoe UI. Page title 20, visual titles 12, card titles 11 so that long names fit, and all other text at least 10.
 - Titles say what a visual shows and give the unit. They contain no conclusions, because the numbers change with the slicers.
-- Large amounts are shown in millions, such as ₹31.37M. Chart tooltips show the full amount in whole rupees. Two decimals keep small selections readable, for example ₹0.78M for one region in one month. Power BI has no built-in display unit for lakh or crore. Product profit is shown in thousands, because the amounts are smaller.
+- **2024:** there is no 2023 data. The growth card shows "n/a", and the titles of the growth visuals and the subtitles of the last-year charts say that there is no 2023 data. In 2025 these notes do not appear.
+- Large amounts are shown in millions, such as ₹31.37M. Chart tooltips show the full amount in whole rupees. Two decimals keep small selections readable, for example ₹0.78M for one region in one month. Power BI has no built-in display unit for lakh or crore. Product profit and average daily sales are shown in thousands, because the amounts are smaller.
 - The matrix shows one decimal, for example 99.6%. With 0 decimals this would be shown as 100% but keep the Close colour, which looks like a mistake. Values from 99.95% to below 100% can still have this effect.
 
 ### Why these charts
@@ -204,7 +207,7 @@ Not used: pie charts and gauges, because angles are hard to compare, and 3D effe
 
 ## 5. Helper measures
 
-These 7 measures are in the display folder **5 Formatting**. They only support the visuals. The code is in `dax/formatting_measures.dax`.
+These 14 measures are in the display folder **5 Formatting**. They only support the visuals. The code is in `dax/formatting_measures.dax`.
 
 **Status Color.** Background colour for the target status: green for Met, amber for Close, red for Missed.
 
@@ -218,11 +221,16 @@ SWITCH(
 )
 ```
 
-**Growth Color.** Bar colour for growth: teal for growth and red for decline.
+**Growth Color.** Colour for growth: teal for growth, red for decline and grey when there is no last year.
 
 ```dax
 Growth Color =
-IF([YoY Growth %] < 0, "#B42318", "#0F766E")
+SWITCH(
+    TRUE(),
+    ISBLANK([YoY Growth %]), "#5B6675",
+    [YoY Growth %] < 0, "#B42318",
+    "#0F766E"
+)
 ```
 
 **Profit Color.** Bar colour for gross profit: dark blue for profit and red for loss.
@@ -269,7 +277,80 @@ Category Color =
 IF([Category Flag] = "High sales, low margin", "#B42318", "#1F3A5F")
 ```
 
+**Growth Card Value.** Growth as text for the card. It shows n/a and not (Blank) when there is no last year.
+
+```dax
+Growth Card Value =
+IF(
+    ISBLANK([YoY Growth %]),
+    "n/a",
+    FORMAT([YoY Growth %], "+0.0%;-0.0%;0.0%")
+)
+```
+
+**Growth Card Title.** Title of the growth card. It explains the empty value in 2024.
+
+```dax
+Growth Card Title =
+IF(
+    SELECTEDVALUE('Date'[Year]) = 2024,
+    "YoY Growth: no 2023 data",
+    "YoY Growth %"
+)
+```
+
+**Growth Chart Title.** Title of the growth chart by store. It explains the empty chart in 2024.
+
+```dax
+Growth Chart Title =
+IF(
+    SELECTEDVALUE('Date'[Year]) = 2024,
+    "Net Sales Growth by Store: no 2023 data",
+    "Net Sales Growth by Store vs Last Year (%)"
+)
+```
+
+**Last Year Note.** Subtitle of the two charts with last year. It adds a note in 2024.
+
+```dax
+Last Year Note =
+"The Month slicer does not change this chart."
+    & IF(SELECTEDVALUE('Date'[Year]) = 2024, " No 2023 data, so last year is empty.")
+```
+
+**Met Count.** Store months Met for the card. It shows 0 and not a blank when there are none.
+
+```dax
+Met Count =
+IF(
+    NOT ISBLANK([Sales Target]),
+    COALESCE([Store Months Met], 0)
+)
+```
+
+**Close Count.** Store months Close for the card. It shows 0 and not a blank when there are none.
+
+```dax
+Close Count =
+IF(
+    NOT ISBLANK([Sales Target]),
+    COALESCE([Store Months Close], 0)
+)
+```
+
+**Missed Count.** Store months Missed for the card. It shows 0 and not a blank when there are none.
+
+```dax
+Missed Count =
+IF(
+    NOT ISBLANK([Sales Target]),
+    COALESCE([Store Months Missed], 0)
+)
+```
+
 ## 6. Checks
+
+The full tests, the readability review, the performance and the contrast are in [08_testing.md](08_testing.md).
 
 ### Page numbers for 2025
 
@@ -295,10 +376,10 @@ The expected values were calculated with Python from the raw CSV files and the a
 | Product and Profit | Units Sold | 54,210 | 54,210 |
 | Product and Profit | Gross Profit of the top 10 and bottom 10 products | 20 values | 20 of 20 match |
 | Product and Profit | Margin by discount level | 33.62%, 28.26%, 20.12%, 11.29% | 33.6%, 28.3%, 20.1%, 11.3% |
-| Product and Profit | Average daily sales, weekday and weekend | 74,121.54 and 115,641.73 | ₹74,122 and ₹1,15,642 |
+| Product and Profit | Average daily sales, weekday and weekend | 74,121.54 and 115,641.73 | ₹74.1K and ₹115.6K |
 | Product and Profit | Categories marked red | Electronics, Grocery | Electronics, Grocery |
 
-The exact margin is 28.8467%, so it is 28.85% with two decimals and 28.8% with one. Power BI shows amounts with the Indian digit grouping of the computer, for example ₹1,15,642.
+The exact margin is 28.8467%, so it is 28.85% with two decimals and 28.8% with one. Tooltips use the Indian digit grouping of the computer, for example ₹57,44,173.
 
 ### Interaction tests
 

@@ -20,7 +20,7 @@ All four are in **File > Options and settings > Options**. They are set before a
 | No. | Where | Setting | Value | Reason |
 |---|---|---|---|---|
 | 1 | GLOBAL > Data Load | Auto date/time for new files | Off | Every new report starts without hidden date tables. |
-| 2 | CURRENT FILE > Data Load | Auto date/time | Off | Power BI creates a hidden table for every date column. We will build one Date table of our own instead. |
+| 2 | CURRENT FILE > Data Load | Auto date/time | Off | Power BI creates a hidden table for every date column. This project has one Date table of its own instead. |
 | 3 | CURRENT FILE > Data Load | Autodetect new relationships after data is loaded | Off | We create relationships ourselves, so that we understand and control the model. |
 | 4 | CURRENT FILE > Regional Settings | Locale for import | English (India) | Dates are read as day-month-year, so 05-03-2024 means 5 March and not May 3. |
 
@@ -32,6 +32,9 @@ GLOBAL settings belong to the computer. CURRENT FILE settings are saved inside t
 retail-sales-dashboard/
 |-- .claude/
 |   `-- settings.json               Safety rules for the AI assistant
+|-- .github/
+|   `-- workflows/
+|       `-- checks.yml              Automatic checks on GitHub
 |-- data/
 |   `-- raw/                        Raw CSV files with deliberate problems
 |       |-- products.csv
@@ -41,10 +44,11 @@ retail-sales-dashboard/
 |-- dax/                            DAX code used in the model
 |   |-- calculated_columns.dax      Discount Level and its sort order
 |   |-- date_table.dax              The Date table
-|   |-- formatting_measures.dax     7 helper measures for the report pages
+|   |-- formatting_measures.dax     14 helper measures for the report pages
 |   |-- measure_checks.dax          Checks for the measures
 |   |-- measures.dax                The 23 main measures
-|   `-- model_checks.dax            Checks for the data model
+|   |-- model_checks.dax            Checks for the data model
+|   `-- report_tests.dax            Test cases for the report
 |-- docs/
 |   |-- 01_project_definition.md    Business questions and KPIs
 |   |-- 02_environment_setup.md     This file
@@ -52,7 +56,9 @@ retail-sales-dashboard/
 |   |-- 04_power_query_cleaning.md  Cleaning rules and check results
 |   |-- 05_data_model.md            Tables, relationships and model checks
 |   |-- 06_dax_measures.md          Measures, rules for blanks and check results
-|   `-- 07_dashboard_design.md      Pages, visuals, colours and interactions
+|   |-- 07_dashboard_design.md      Pages, visuals, colours and interactions
+|   |-- 08_testing.md               Tests, readability, performance and contrast
+|   `-- 09_insights_and_recommendations.md  Findings, actions and limits
 |-- images/                         Screenshots for the README
 |   |-- dashboard_1_overview.png, dashboard_2_stores.png
 |   |-- dashboard_3_targets.png, dashboard_4_products.png
@@ -71,11 +77,21 @@ retail-sales-dashboard/
 |   |-- generate_data.py            Creates the raw CSV files
 |   |-- measure_reference.py        Expected results of the measures
 |   |-- reference_totals.py         Reference totals for the data model
+|   |-- report_test_reference.py    Expected results of the report tests
+|   |-- verify_artifact.py          Checks the .pbix file and looks for private details
 |   `-- verify_raw_data.py          Checks the files and prints reference totals
+|-- tests/                          Automatic tests, also with wrong data
+|   |-- test_artifact.py
+|   |-- test_generator.py
+|   |-- test_measures.py
+|   `-- test_raw_data.py
 |-- .gitattributes                  How Git treats .csv and .pbix files
 |-- .gitignore                      Files that Git must not track
 |-- CLAUDE.md                       Project rules
-`-- README.md                       Short introduction
+|-- LICENSE                         All rights reserved
+|-- README.md                       Project overview
+|-- pyproject.toml                  Settings of ruff and pytest
+`-- requirements-dev.txt            Packages for the tests
 ```
 
 Git does not track empty folders, so an empty `.gitkeep` file was used in new folders. The one in `images` is no longer needed.

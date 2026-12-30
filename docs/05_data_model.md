@@ -40,8 +40,8 @@ This is a star-style model. A star schema has one fact table in the middle and d
 - **How a filter flows.** A filter moves from the one side to the many side. If we select North in Stores, Sales and Targets keep only the rows of the North stores.
 - **Why not Both.** With two-way filters, a filter could also travel from Sales back to a dimension and then into Targets. The results become hard to predict, and there can be more than one path between tables.
 - **Why Sales and Targets are not connected.** Each store has many rows in both tables, so a direct link would be many-to-many and could give wrong totals. They meet through Stores and Date.
-- **Products has no link to Targets.** A target is set for a whole store, so it cannot be split by product. The measures in Objective 6 will show a blank target when a product or category is selected.
-- **Targets use the first day of the month.** A filter on 15 March finds no target row, because the target is stored on 1 March. The measures in Objective 6 will show targets for full months only.
+- **Products has no link to Targets.** A target is set for a whole store, so it cannot be split by product. The measures show a blank target when a product or category is selected.
+- **Targets use the first day of the month.** A filter on 15 March finds no target row, because the target is stored on 1 March. The measures show targets for full months only.
 
 ### Relationship compared with a SQL JOIN
 
@@ -105,7 +105,7 @@ The code is in `dax/calculated_columns.dax`. Both columns are in Sales.
 - **Effect on Power Query.** Power BI saved these new names as a "Renamed Columns" step at the end of the Products and Stores queries. The Data_Check query was updated to use the new names, and all 47 checks pass again. The cleaning rules did not change.
 - Hidden columns still work in DAX. They are only removed from the field list.
 - Report users should use measures and not raw columns. For example, adding up unit_price gives a number without a meaning.
-- Targets has no visible columns until measures are added in Objective 6.
+- Targets has no visible columns, because reports use the measures.
 - All number columns are set to "Don't summarize", dates use `dd-MMM-yyyy`, and money has 2 decimals.
 
 ## 7. Hierarchies

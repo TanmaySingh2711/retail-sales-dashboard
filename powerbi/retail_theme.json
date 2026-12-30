@@ -334,6 +334,11 @@
             "spaceAbovePlotArea": 4,
             "spaceBelowSubTitle": 4
           }
+        ],
+        "general": [
+          {
+            "responsive": false
+          }
         ]
       }
     },
@@ -459,6 +464,11 @@
             "spaceAbovePlotArea": 4,
             "spaceBelowSubTitle": 4
           }
+        ],
+        "general": [
+          {
+            "responsive": false
+          }
         ]
       }
     },
@@ -524,6 +534,11 @@
             "customizeSpacing": true,
             "spaceAbovePlotArea": 4,
             "spaceBelowSubTitle": 4
+          }
+        ],
+        "general": [
+          {
+            "responsive": false
           }
         ]
       }
@@ -591,6 +606,11 @@
             "spaceAbovePlotArea": 4,
             "spaceBelowSubTitle": 4
           }
+        ],
+        "general": [
+          {
+            "responsive": false
+          }
         ]
       }
     },
@@ -656,6 +676,11 @@
             "customizeSpacing": true,
             "spaceAbovePlotArea": 4,
             "spaceBelowSubTitle": 4
+          }
+        ],
+        "general": [
+          {
+            "responsive": false
           }
         ]
       }

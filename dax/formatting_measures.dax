@@ -1,4 +1,4 @@
-// 7 helper measures for the report pages. They are stored in _Measures, folder 5 Formatting.
+// 14 helper measures for the report pages. They are stored in _Measures, folder 5 Formatting.
 // They only support the visuals. They do not change the 23 main measures.
 // The colours are the same as in powerbi/retail_theme.json.
 
@@ -13,9 +13,14 @@ DEFINE
             "Missed", "#F6C1BC"
         )
 
-    /// Bar colour for growth: teal for growth and red for decline.
+    /// Colour for growth: teal for growth, red for decline and grey when there is no last year.
     MEASURE '_Measures'[Growth Color] =
-        IF([YoY Growth %] < 0, "#B42318", "#0F766E")
+        SWITCH(
+            TRUE(),
+            ISBLANK([YoY Growth %]), "#5B6675",
+            [YoY Growth %] < 0, "#B42318",
+            "#0F766E"
+        )
 
     /// Bar colour for gross profit: dark blue for profit and red for loss.
     MEASURE '_Measures'[Profit Color] =
@@ -45,6 +50,56 @@ DEFINE
     /// Marker colour for categories: red for high sales with low margin, dark blue for the others.
     MEASURE '_Measures'[Category Color] =
         IF([Category Flag] = "High sales, low margin", "#B42318", "#1F3A5F")
+
+    /// Growth as text for the card. It shows n/a and not (Blank) when there is no last year.
+    MEASURE '_Measures'[Growth Card Value] =
+        IF(
+            ISBLANK([YoY Growth %]),
+            "n/a",
+            FORMAT([YoY Growth %], "+0.0%;-0.0%;0.0%")
+        )
+
+    /// Title of the growth card. It explains the empty value in 2024.
+    MEASURE '_Measures'[Growth Card Title] =
+        IF(
+            SELECTEDVALUE('Date'[Year]) = 2024,
+            "YoY Growth: no 2023 data",
+            "YoY Growth %"
+        )
+
+    /// Title of the growth chart by store. It explains the empty chart in 2024.
+    MEASURE '_Measures'[Growth Chart Title] =
+        IF(
+            SELECTEDVALUE('Date'[Year]) = 2024,
+            "Net Sales Growth by Store: no 2023 data",
+            "Net Sales Growth by Store vs Last Year (%)"
+        )
+
+    /// Subtitle of the two charts with last year. It adds a note in 2024.
+    MEASURE '_Measures'[Last Year Note] =
+        "The Month slicer does not change this chart."
+            & IF(SELECTEDVALUE('Date'[Year]) = 2024, " No 2023 data, so last year is empty.")
+
+    /// Store months Met for the card. It shows 0 and not a blank when there are none.
+    MEASURE '_Measures'[Met Count] =
+        IF(
+            NOT ISBLANK([Sales Target]),
+            COALESCE([Store Months Met], 0)
+        )
+
+    /// Store months Close for the card. It shows 0 and not a blank when there are none.
+    MEASURE '_Measures'[Close Count] =
+        IF(
+            NOT ISBLANK([Sales Target]),
+            COALESCE([Store Months Close], 0)
+        )
+
+    /// Store months Missed for the card. It shows 0 and not a blank when there are none.
+    MEASURE '_Measures'[Missed Count] =
+        IF(
+            NOT ISBLANK([Sales Target]),
+            COALESCE([Store Months Missed], 0)
+        )
 
 // A quick test for 2025. Electronics and Grocery must have the flag "High sales, low margin"
 EVALUATE

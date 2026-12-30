@@ -129,11 +129,11 @@ These patterns come from settings in the script. **They are not discoveries**, a
 
 A minimum of 1 bill per store per day makes low-season and weekday effects slightly weaker in Express stores.
 
-## 5. Deliberate problems and planned fixes
+## 5. Deliberate problems and fixes
 
-The cleaning itself happens in Power Query in Objective 4.
+The cleaning is done in Power Query. See [04_power_query_cleaning.md](04_power_query_cleaning.md).
 
-| No. | File | Column | Problem | Exact count | Planned fix |
+| No. | File | Column | Problem | Exact count | Fix |
 |---|---|---|---|---|---|
 | 1 | sales.csv | All | Exact duplicate rows | 150 | Keep one copy |
 | 2 | sales.csv | discount_amount | Blank value | 200 | Use 0, because no discount was recorded. **Assumption.** |
@@ -173,7 +173,7 @@ The cleaning itself happens in Power Query in Objective 4.
 
 ## 7. Reference totals
 
-`scripts/verify_raw_data.py` calculates these from the CSV files after the planned fixes. We will use the "After cleaning" column to check Power Query in Objective 4 and DAX in Objective 6. Amounts are in INR.
+`scripts/verify_raw_data.py` calculates these from the CSV files after the fixes. The "After cleaning" column was used to check Power Query and DAX. Amounts are in INR.
 
 | Total | After cleaning | 40 rejected rows | Clean base data |
 |---|---|---|---|
@@ -211,7 +211,7 @@ python scripts/verify_raw_data.py
 ```
 
 1. `generate_data.py` creates the clean data, checks it, adds the problems and **overwrites** the 4 files in `data/raw/`. The seed and dates are fixed, so every run gives identical files. If a check fails, it stops and writes nothing.
-2. `verify_raw_data.py` only reads the 4 files. It prints PASS or FAIL for each check, and then the reference totals.
+2. `verify_raw_data.py` only reads the 4 files. It compares the row counts, the 15 problems and the totals with the approved values, and prints PASS or FAIL for each check. If a check fails, the script ends with an error code. At the end it prints the reference totals.
 
 To compare the two scripts, check that "CLEAN BASE TOTALS" from the first script equals "CLEANED ROWS PLUS REJECTED ROWS" from the second.
 

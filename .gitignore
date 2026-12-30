@@ -12,6 +12,9 @@ desktop.ini
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.venv/
+.pytest_cache/
+.ruff_cache/
 
 # Editor and personal tool settings
 .vscode/
@@ -24,5 +27,8 @@ credentials.*
 secrets.*
 *.pem
 *.key
+
+# Export of Performance analyzer (the results are in docs/08_testing.md)
+PowerBIPerformanceData.json
 
 # Do not add .pbix or .csv here. The project needs them.

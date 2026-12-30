@@ -1,0 +1,18 @@
+# Settings of the two development tools. The project itself needs no packages.
+
+[tool.ruff]
+line-length = 125
+
+[tool.ruff.lint]
+# E, W and F: errors and unused code. B: common bugs. UP: old Python style.
+select = ["E", "W", "F", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# These scripts switch off the Python cache before they import each other.
+"scripts/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "--strict-markers"
+xfail_strict = true

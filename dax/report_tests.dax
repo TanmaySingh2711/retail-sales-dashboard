@@ -1,0 +1,222 @@
+// Report tests for DAX query view. Nothing here is saved in the model.
+// Result 1 shows the exact card values for each test case. A case uses the same filters as the slicers.
+// scripts/report_test_reference.py calculates the same table from the CSV files.
+// Result 2 lists all measures in the model, to check that the model is complete and has no test measures.
+// Case 13, Clear all slicers, returns to case 1, so it has no row of its own.
+
+// ---------- Result 1: test cases ----------
+EVALUATE
+    UNION(
+        CALCULATETABLE(
+            ROW(
+                "Case", 1, "Sort", 0, "Name", "2025",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 2, "Sort", 0, "Name", "2024",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2024
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 3, "Sort", 0, "Name", "2025, Oct",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            'Date'[Month] = "Oct"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 4, "Sort", 0, "Name", "2025, Oct and Nov",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            'Date'[Month] IN {"Oct", "Nov"}
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 5, "Sort", 0, "Name", "2025, South",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Stores[Region] = "South"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 6, "Sort", 0, "Name", "2025, May, East",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            'Date'[Month] = "May",
+            Stores[Region] = "East"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 7, "Sort", 0, "Name", "2025, Express",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Stores[Store Type] = "Express"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 8, "Sort", 0, "Name", "2025, North, Flagship",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Stores[Region] = "North",
+            Stores[Store Type] = "Flagship"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 9, "Sort", 0, "Name", "2025, Electronics",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Products[Category] = "Electronics"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 10, "Sort", 0, "Name", "2024, Feb, East, Sports & Fitness",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2024,
+            'Date'[Month] = "Feb",
+            Stores[Region] = "East",
+            Products[Category] = "Sports & Fitness"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 11, "Sort", 0, "Name", "2025, click on Mumbai Palm Avenue",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Stores[Store] = "Mumbai Palm Avenue"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 12, "Sort", 0, "Name", "2025, drill down to Bengaluru",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            Stores[Region] = "South",
+            Stores[State] = "Karnataka",
+            Stores[City] = "Bengaluru"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 14, "Sort", 0, "Name", "2025, Jun, West",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2025,
+            'Date'[Month] = "Jun",
+            Stores[Region] = "West"
+        ),
+
+        CALCULATETABLE(
+            ROW(
+                "Case", 15, "Sort", 0, "Name", "2024, Pune Banyan Square",
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2024,
+            Stores[Store] = "Pune Banyan Square"
+        ),
+
+        // Case 15 by month, as in the matrix
+        CALCULATETABLE(
+            SELECTCOLUMNS(
+                SUMMARIZE('Date', 'Date'[Month Number], 'Date'[Month]),
+                "Case", 15, "Sort", 'Date'[Month Number], "Name", 'Date'[Month],
+                "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Total Bills", [Total Bills], "Average Bill Value", [Average Bill Value], "Discount %", [Discount %],
+                "Units Sold", [Units Sold], "Net Sales LY", [Net Sales LY], "YoY Growth %", [YoY Growth %],
+                "Sales Target", [Sales Target], "Target Gap", [Target Gap], "Target Achievement %", [Target Achievement %],
+                "Store Months Met", [Store Months Met], "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed]
+            ),
+            'Date'[Year] = 2024,
+            Stores[Store] = "Pune Banyan Square"
+        )
+    )
+ORDER BY [Case], [Sort]
+
+// ---------- Result 2: all measures ----------
+EVALUATE
+    SELECTCOLUMNS(
+        INFO.VIEW.MEASURES(),
+        "Measure", [Name],
+        // One line for each measure, so that the result is easy to copy
+        "Definition", SUBSTITUTE(SUBSTITUTE([Expression], UNICHAR(13), ""), UNICHAR(10), " ")
+    )
+ORDER BY [Measure]

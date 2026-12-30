@@ -10,7 +10,7 @@ The table is made with **Home > Enter data**, so Power Query also shows a query 
 
 **Who wrote the measures.** The plan was that the project owner would write 5 measures as practice. The owner dropped this item because of limited time. Claude, an AI assistant, wrote all 23 measures. The project owner added them to the model and ran the checks.
 
-The 7 helper measures in the folder 5 Formatting are described in [07_dashboard_design.md](07_dashboard_design.md).
+The 14 helper measures in the folder 5 Formatting are described in [07_dashboard_design.md](07_dashboard_design.md).
 
 ## 2. Measure list
 

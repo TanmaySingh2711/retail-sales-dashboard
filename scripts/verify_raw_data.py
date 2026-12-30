@@ -31,9 +31,27 @@ COLUMNS = {
     "targets.csv": ["store_id", "target_month", "sales_target"],
 }
 
-# Rows without duplicates. Sales has a range because it is not a round number.
-BASE_ROWS = {"products.csv": 100, "stores.csv": 20, "targets.csv": 480}
-SALES_BASE_RANGE = (60000, 70000)
+# Rows without duplicates.
+BASE_ROWS = {"sales.csv": 66246, "products.csv": 100, "stores.csv": 20, "targets.csv": 480}
+
+# Approved totals after cleaning, from docs/03_data_design.md.
+# They find a wrong value that still has a correct format.
+APPROVED_TOTALS = {
+    "Sales rows": 66206,
+    "Net Sales": Decimal("60828227.05"),
+    "Total Cost": Decimal("43180135.93"),
+    "Total Bills": 30388,
+    "Units Sold": 107618,
+    "Total Discount": Decimal("4413594.95"),
+    "Sales Target": Decimal("61012500.00"),
+    "Net Sales 2024": Decimal("29455764.55"),
+    "Net Sales 2025": Decimal("31372462.50"),
+    "Status Met": 247,
+    "Status Close": 131,
+    "Status Missed": 102,
+    "Rejected rows": 40,
+    "Rejected value": Decimal("33171.20"),
+}
 
 # The 15 deliberate problems and their exact counts.
 EXPECTED_PROBLEMS = {
@@ -328,7 +346,7 @@ def print_totals(sales, targets):
         print(f"Net Sales {year}    {year_net}")
 
 
-def print_status(sales, targets):
+def count_status(sales, targets):
     """Count Met, Close and Missed store-months, using exact values."""
     monthly = Counter()
     for row in sales:
@@ -342,14 +360,43 @@ def print_status(sales, targets):
             status["Close"] += 1
         else:
             status["Missed"] += 1
+    return status
+
+
+def print_status(sales, targets):
+    """Print the number of Met, Close and Missed store-months."""
+    status = count_status(sales, targets)
     for name in ("Met", "Close", "Missed"):
         print(f"Status {name:<10} {status[name]}")
+
+
+def calculate_totals(accepted, rejected, targets):
+    """Calculate every total that has an approved value."""
+    status = count_status(accepted, targets)
+    totals = {
+        "Sales rows": len(accepted),
+        "Net Sales": sum(net_sales(row) for row in accepted),
+        "Total Cost": sum(row["quantity"] * row["unit_cost"] for row in accepted),
+        "Total Bills": len({row["bill_id"] for row in accepted}),
+        "Units Sold": sum(row["quantity"] for row in accepted),
+        "Total Discount": sum(row["discount_amount"] for row in accepted),
+        "Sales Target": sum(row["sales_target"] for row in targets),
+        "Rejected rows": len(rejected),
+        "Rejected value": sum(net_sales(row) for row in rejected),
+    }
+    for year in (2024, 2025):
+        rows = [row for row in accepted if row["sale_date"].year == year]
+        totals[f"Net Sales {year}"] = sum(net_sales(row) for row in rows)
+    for name in ("Met", "Close", "Missed"):
+        totals[f"Status {name}"] = status[name]
+    return totals
 
 
 # ---------- Main steps ----------
 
 def main():
     """Run every check, then print the reference totals."""
+    results.clear()
     raw = {}
     for file_name in COLUMNS:
         raw[file_name], good_format = read_csv(file_name)
@@ -379,11 +426,7 @@ def main():
     for file_name, rows in raw.items():
         duplicates = EXPECTED_PROBLEMS.get((file_name, "exact duplicate"), 0)
         base = len(rows) - duplicates
-        if file_name in BASE_ROWS:
-            passed = base == BASE_ROWS[file_name]
-        else:
-            passed = SALES_BASE_RANGE[0] <= base <= SALES_BASE_RANGE[1]
-        passed = passed and len(clean[file_name]) == base
+        passed = base == BASE_ROWS[file_name] and len(clean[file_name]) == base
         report(file_name, passed, f"{base} base + {duplicates} duplicates = {len(rows)}")
 
     print("\n2. DELIBERATE PROBLEMS")
@@ -431,6 +474,11 @@ def main():
     report("A product appears once per bill", len(keys) == len(sales))
     all_bills = {row["bill_id"] for row in sales}
     report("Rejected rows never remove a whole bill", all_bills == set(bill_owners))
+
+    print("\n8. APPROVED TOTALS")
+    totals = calculate_totals(accepted, rejected, targets)
+    for name, expected in APPROVED_TOTALS.items():
+        report(name, totals[name] == expected, f"{totals[name]} of {expected}")
 
     print("\nROWS AFTER CLEANING")
     print(f"sales             {len(accepted)}")

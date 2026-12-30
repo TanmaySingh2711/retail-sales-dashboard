@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import reference_totals
 import verify_raw_data
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -30,7 +31,7 @@ def change_line(path, old, new):
 
 def test_real_data_passes(raw_copy, capsys):
     verify_raw_data.main()
-    assert "\n48 PASS, 0 FAIL" in capsys.readouterr().out
+    assert "\n49 PASS, 0 FAIL" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(
@@ -48,6 +49,30 @@ def test_wrong_value_fails(raw_copy, capsys, file_name, old, new, failed_check):
         verify_raw_data.main()
     assert error.value.code
     assert f"FAIL  {failed_check}  " in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        None,
+        b"",
+        b"\xef\xbb\xbfstore_id,target_month,sales_target\n",
+        b"\xef\xbb\xbfstore,month,target\nS01,2024-01-01,1.00\n",
+        b"\xff\xfe",
+    ],
+    ids=["missing", "empty", "only a header", "wrong columns", "wrong encoding"],
+)
+def test_unusable_file_fails(raw_copy, capsys, content):
+    path = raw_copy / "targets.csv"
+    if content is None:
+        path.unlink()
+    else:
+        path.write_bytes(content)
+    with pytest.raises(SystemExit, match="cannot be used"):
+        verify_raw_data.main()
+    assert "FAIL  File format of targets.csv" in capsys.readouterr().out
+    with pytest.raises(SystemExit, match="targets.csv cannot be used"):
+        reference_totals.load_clean_tables()
 
 
 def test_unknown_format_fails(raw_copy):

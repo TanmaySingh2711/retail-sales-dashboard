@@ -6,7 +6,7 @@
 
 ## 1. Pages
 
-The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The store page and the target page were separated, because a matrix of 20 stores by 12 months and a list of 20 store names both need a lot of space.
+The report has 4 pages of 1280 x 720 (16:9). The store page and the target page are separate, because a matrix of 20 stores by 12 months and a list of 20 store names both need a lot of space.
 
 ### Page 1: Executive Overview
 
@@ -14,7 +14,7 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 - **Main user:** Head of retail
 - **Questions answered:** 1, 2, 3, 4
 
-![Executive Overview](../images/dashboard_1_overview.png)
+![Executive Overview](images/dashboard_1_overview.png)
 
 | Visual | Title | Fields | Sort | X, Y | Width x height |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 - **Main user:** Regional manager
 - **Questions answered:** 5, 7, 8
 
-![Store Performance](../images/dashboard_2_stores.png)
+![Store Performance](images/dashboard_2_stores.png)
 
 | Visual | Title | Fields | Sort | X, Y | Width x height |
 |---|---|---|---|---|---|
@@ -67,7 +67,7 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 - **Main user:** Store manager and regional manager
 - **Questions answered:** 6
 
-![Target Tracking](../images/dashboard_3_targets.png)
+![Target Tracking](images/dashboard_3_targets.png)
 
 | Visual | Title | Fields | Sort | X, Y | Width x height |
 |---|---|---|---|---|---|
@@ -94,7 +94,7 @@ The report has 4 pages of 1280 x 720 (16:9). The first plan had 3 pages. The sto
 - **Main user:** Category manager. Store manager for the day type chart.
 - **Questions answered:** 9, 10, 11, 12
 
-![Product and Profit](../images/dashboard_4_products.png)
+![Product and Profit](images/dashboard_4_products.png)
 
 | Visual | Title | Fields | Sort | X, Y | Width x height |
 |---|---|---|---|---|---|
@@ -207,7 +207,7 @@ Not used: pie charts and gauges, because angles are hard to compare, and 3D effe
 
 ## 5. Helper measures
 
-These 14 measures are in the display folder **5 Formatting**. They only support the visuals. The code is in `dax/formatting_measures.dax`.
+These 14 measures are in the display folder **5 Formatting**. They only support the visuals. The code is in `powerbi/dax/formatting_measures.dax`.
 
 **Status Color.** Background colour for the target status: green for Met, amber for Close, red for Missed.
 

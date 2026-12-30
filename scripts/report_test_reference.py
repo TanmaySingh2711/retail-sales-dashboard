@@ -1,7 +1,7 @@
 """Calculate the expected values for the report tests in Objective 8.
 
 This script only reads the raw CSV files and applies the approved fixes.
-It prints one row per test case, in the same order as dax/report_tests.dax.
+It prints one row per test case, in the same order as powerbi/dax/report_tests.dax.
 
 Print the expected values:
     python scripts/report_test_reference.py

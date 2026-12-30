@@ -246,8 +246,6 @@ The four CSV files were created with exactly these columns. The full data dictio
 
 ### 3.9 The 4 report pages
 
-The first plan had 3 pages. In Objective 7, the page "Store and Target Performance" was split into two pages, because the 20 store names and the matrix of stores by month need more space.
-
 **Page 1: Executive Overview**
 
 - Purpose: show the health of the business in a few seconds

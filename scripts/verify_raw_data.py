@@ -5,11 +5,13 @@ Run from the project folder: python scripts/verify_raw_data.py
 """
 
 import csv
+import io
 import re
 from collections import Counter
 from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
+from functools import cache
 from pathlib import Path
 
 RAW_FOLDER = Path(__file__).resolve().parent.parent / "data" / "raw"
@@ -40,15 +42,16 @@ APPROVED_TOTALS = {
     "Sales rows": 66206,
     "Net Sales": Decimal("60828227.05"),
     "Total Cost": Decimal("43180135.93"),
+    "Gross Profit": Decimal("17648091.12"),
     "Total Bills": 30388,
     "Units Sold": 107618,
     "Total Discount": Decimal("4413594.95"),
     "Sales Target": Decimal("61012500.00"),
     "Net Sales 2024": Decimal("29455764.55"),
     "Net Sales 2025": Decimal("31372462.50"),
-    "Status Met": 247,
-    "Status Close": 131,
-    "Status Missed": 102,
+    "Store Months Met": 247,
+    "Store Months Close": 131,
+    "Store Months Missed": 102,
     "Rejected rows": 40,
     "Rejected value": Decimal("33171.20"),
 }
@@ -129,12 +132,16 @@ def report(name, passed, detail=""):
 # ---------- Read the files ----------
 
 def read_csv(file_name):
-    """Read one CSV file and check its file format."""
-    data = (RAW_FOLDER / file_name).read_bytes()
-    text = data.decode("utf-8-sig")
-    rows = list(csv.DictReader(text.splitlines()))
+    """Read one CSV file and check its file format. A missing or unreadable file has no rows."""
+    try:
+        data = (RAW_FOLDER / file_name).read_bytes()
+        text = data.decode("utf-8-sig")
+    except (OSError, UnicodeDecodeError):
+        return [], False
+    rows = list(csv.DictReader(io.StringIO(text, newline="")))
     good_format = (
-        data.startswith(b"\xef\xbb\xbf")
+        bool(rows)
+        and data.startswith(b"\xef\xbb\xbf")
         and b"\r" not in data
         and data.endswith(b"\n")
         and list(rows[0]) == COLUMNS[file_name]
@@ -143,6 +150,7 @@ def read_csv(file_name):
     return rows, good_format
 
 
+@cache
 def parse_date(text, pattern):
     """Turn text into a date. Return None if it is not a real date."""
     try:
@@ -373,10 +381,13 @@ def print_status(sales, targets):
 def calculate_totals(accepted, rejected, targets):
     """Calculate every total that has an approved value."""
     status = count_status(accepted, targets)
+    net = sum(net_sales(row) for row in accepted)
+    cost = sum(row["quantity"] * row["unit_cost"] for row in accepted)
     totals = {
         "Sales rows": len(accepted),
-        "Net Sales": sum(net_sales(row) for row in accepted),
-        "Total Cost": sum(row["quantity"] * row["unit_cost"] for row in accepted),
+        "Net Sales": net,
+        "Total Cost": cost,
+        "Gross Profit": net - cost,
         "Total Bills": len({row["bill_id"] for row in accepted}),
         "Units Sold": sum(row["quantity"] for row in accepted),
         "Total Discount": sum(row["discount_amount"] for row in accepted),
@@ -388,7 +399,7 @@ def calculate_totals(accepted, rejected, targets):
         rows = [row for row in accepted if row["sale_date"].year == year]
         totals[f"Net Sales {year}"] = sum(net_sales(row) for row in rows)
     for name in ("Met", "Close", "Missed"):
-        totals[f"Status {name}"] = status[name]
+        totals[f"Store Months {name}"] = status[name]
     return totals
 
 
@@ -400,7 +411,9 @@ def main():
     raw = {}
     for file_name in COLUMNS:
         raw[file_name], good_format = read_csv(file_name)
-        report(f"File format of {file_name}", good_format, "UTF-8 with BOM, \\n, columns")
+        report(f"File format of {file_name}", good_format, "exists, UTF-8 with BOM, \\n, columns, rows")
+    if not all(results):
+        raise SystemExit("Stopped, because a file cannot be used.")
 
     product_ids = {row["product_id"] for row in raw["products.csv"]}
     store_ids = {row["store_id"] for row in raw["stores.csv"]}

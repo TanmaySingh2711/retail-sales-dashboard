@@ -7,7 +7,7 @@
 ## 1. How the numbers were tested
 
 1. `scripts/report_test_reference.py` calculates the expected values from the raw CSV files and the approved cleaning rules. It does not use Power BI.
-2. `dax/report_tests.dax` calculates the same values in the data model. The script compares both results. Amounts and counts must be equal, ratios must agree to 6 decimals and averages to 4 decimals.
+2. `powerbi/dax/report_tests.dax` calculates the same values in the data model. The script compares both results. Amounts and counts must be equal, ratios must agree to 6 decimals and averages to 4 decimals.
 3. The report pages were opened, the slicers were set, and the values on the cards were compared with the expected values.
 
 ## 2. Numeric tests
@@ -144,7 +144,7 @@ The page tests, the refresh test and the performance test were done in a project
 | Check | Expected | Actual | Result |
 |---|---|---|---|
 | DAX tests in the saved file | 390 values equal to Python | 390 of 390, 0 differences | Pass |
-| Measures in the saved file | The 37 measures in the `dax` folder | 37 of 37 are the same | Pass |
+| Measures in the saved file | The 37 measures in `powerbi/dax` | 37 of 37 are the same | Pass |
 | Cards on all 4 pages, 2025 | Net Sales ₹31.37M | The same | Pass |
 | Start of the report | Page 1, 2025, no other filter | The same | Pass |
 | Test content | No test pages, visuals, measures or saved queries | None found | Pass |
@@ -164,9 +164,9 @@ GitHub runs `.github/workflows/checks.yml` after every push. If one step fails, 
 | `scripts/verify_raw_data.py` | The raw files have the approved row counts, problems and totals |
 | `scripts/reference_totals.py` | Every breakdown adds up to the approved totals |
 | `scripts/measure_reference.py` | The expected measure results can be calculated from the approved data |
-| `scripts/verify_artifact.py` | The `.pbix` file has the 4 pages and the right theme, and no test content or private details were found |
-| `pytest` | The results are correct, and wrong data or a changed report gives an error |
+| `scripts/verify_artifact.py` | The `.pbix` file has the 4 pages and the right theme, its visuals use only known measures, and no test content or private details were found |
+| `pytest` | The results are correct, wrong data or a changed report gives an error, and the documents have working links and the same DAX code as `powerbi/dax` |
 
-The tests change copies of the files, never the project files. For example, they change one price, delete one sales row or rename a page, and then expect a FAIL.
+The tests change copies of the files, never the project files. For example, they change one price, delete one sales row, remove a whole file or rename a page, and then expect a FAIL.
 
 **Limit:** Power BI does not run on GitHub. These checks do not refresh the report or read the numbers in the data model. After a change in the report, repeat the tests in sections 2 and 7.

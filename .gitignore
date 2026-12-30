@@ -1,26 +1,12 @@
-# Temporary and backup files
-*.tmp
-*.bak
-~$*
-
-# Files created by Windows and macOS
-Thumbs.db
-desktop.ini
-.DS_Store
-
-# Python cache files
+# Python
 __pycache__/
-*.py[cod]
-.ipynb_checkpoints/
 .venv/
-.pytest_cache/
-.ruff_cache/
 
-# Editor and personal tool settings
+# Personal settings
 .vscode/
 .claude/settings.local.json
 
-# Secrets and credential files
+# Secrets
 .env
 .env.*
 credentials.*
@@ -28,7 +14,8 @@ secrets.*
 *.pem
 *.key
 
-# Export of Performance analyzer (the results are in docs/08_testing.md)
-PowerBIPerformanceData.json
-
-# Do not add .pbix or .csv here. The project needs them.
+# Windows, macOS and Office
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

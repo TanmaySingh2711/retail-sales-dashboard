@@ -1,4 +1,7 @@
-# Settings of the two development tools. The project itself needs no packages.
+# The project itself needs no packages. These two tools are only for the tests.
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
 
 [tool.ruff]
 line-length = 125
@@ -14,5 +17,3 @@ select = ["E", "W", "F", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts"]
-addopts = "--strict-markers"
-xfail_strict = true

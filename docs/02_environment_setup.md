@@ -31,70 +31,68 @@ GLOBAL settings belong to the computer. CURRENT FILE settings are saved inside t
 ```text
 retail-sales-dashboard/
 |-- .claude/
-|   `-- settings.json               Safety rules for the AI assistant
+|   `-- settings.json                           Safety rules for the AI assistant
 |-- .github/
 |   `-- workflows/
-|       `-- checks.yml              Automatic checks on GitHub
+|       `-- checks.yml                          Automatic checks on GitHub
 |-- data/
-|   `-- raw/                        Raw CSV files with deliberate problems
+|   `-- raw/                                    Raw CSV files with deliberate problems
 |       |-- products.csv
 |       |-- sales.csv
 |       |-- stores.csv
 |       `-- targets.csv
-|-- dax/                            DAX code used in the model
-|   |-- calculated_columns.dax      Discount Level and its sort order
-|   |-- date_table.dax              The Date table
-|   |-- formatting_measures.dax     14 helper measures for the report pages
-|   |-- measure_checks.dax          Checks for the measures
-|   |-- measures.dax                The 23 main measures
-|   |-- model_checks.dax            Checks for the data model
-|   `-- report_tests.dax            Test cases for the report
 |-- docs/
-|   |-- 01_project_definition.md    Business questions and KPIs
-|   |-- 02_environment_setup.md     This file
-|   |-- 03_data_design.md           Data dictionary, problems and reference totals
-|   |-- 04_power_query_cleaning.md  Cleaning rules and check results
-|   |-- 05_data_model.md            Tables, relationships and model checks
-|   |-- 06_dax_measures.md          Measures, rules for blanks and check results
-|   |-- 07_dashboard_design.md      Pages, visuals, colours and interactions
-|   |-- 08_testing.md               Tests, readability, performance and contrast
-|   `-- 09_insights_and_recommendations.md  Findings, actions and limits
-|-- images/                         Screenshots for the README
-|   |-- dashboard_1_overview.png, dashboard_2_stores.png
-|   |-- dashboard_3_targets.png, dashboard_4_products.png
-|   |-- data_model.png
-|   `-- power_query_steps.png
+|   |-- 01_project_definition.md                Business questions and KPIs
+|   |-- 02_environment_setup.md                 This file
+|   |-- 03_data_design.md                       Data dictionary, problems and reference totals
+|   |-- 04_power_query_cleaning.md              Cleaning rules and check results
+|   |-- 05_data_model.md                        Tables, relationships and model checks
+|   |-- 06_dax_measures.md                      Measures, rules for blanks and check results
+|   |-- 07_dashboard_design.md                  Pages, visuals, colours and interactions
+|   |-- 08_testing.md                           Tests, readability, performance and contrast
+|   |-- 09_insights_and_recommendations.md      Findings, actions and limits
+|   `-- images/                                 Screenshots for the README and the documents
+|       |-- dashboard_1_overview.png, dashboard_2_stores.png
+|       |-- dashboard_3_targets.png, dashboard_4_products.png
+|       |-- data_model.png
+|       `-- power_query_steps.png
 |-- powerbi/
-|   |-- retail_sales_dashboard.pbix The Power BI report
-|   `-- retail_theme.json           Colours, fonts and visual style
-|-- powerquery/                     Power Query code, one file per query
-|   |-- pDataFolder.pq
-|   |-- Sales_Raw.pq, Products_Raw.pq, Stores_Raw.pq, Targets_Raw.pq
-|   |-- Products.pq, Stores.pq, Targets.pq
-|   |-- Sales_Clean.pq, Sales.pq, Sales_Rejected.pq
-|   `-- Data_Check.pq
+|   |-- dax/                                    DAX code used in the model
+|   |   |-- calculated_columns.dax              Discount Level and its sort order
+|   |   |-- date_table.dax                      The Date table
+|   |   |-- formatting_measures.dax             14 helper measures for the report pages
+|   |   |-- measure_checks.dax                  Checks for the measures
+|   |   |-- measures.dax                        The 23 main measures
+|   |   |-- model_checks.dax                    Checks for the data model
+|   |   `-- report_tests.dax                    Test cases for the report
+|   |-- powerquery/                             Power Query code, one file per query
+|   |   |-- pDataFolder.pq
+|   |   |-- Sales_Raw.pq, Products_Raw.pq, Stores_Raw.pq, Targets_Raw.pq
+|   |   |-- Products.pq, Stores.pq, Targets.pq
+|   |   |-- Sales_Clean.pq, Sales.pq, Sales_Rejected.pq
+|   |   `-- Data_Check.pq
+|   |-- retail_sales_dashboard.pbix             The Power BI report
+|   `-- retail_theme.json                       Colours, fonts and visual style
 |-- scripts/
-|   |-- generate_data.py            Creates the raw CSV files
-|   |-- measure_reference.py        Expected results of the measures
-|   |-- reference_totals.py         Reference totals for the data model
-|   |-- report_test_reference.py    Expected results of the report tests
-|   |-- verify_artifact.py          Checks the .pbix file and looks for private details
-|   `-- verify_raw_data.py          Checks the files and prints reference totals
-|-- tests/                          Automatic tests, also with wrong data
+|   |-- generate_data.py                        Creates the raw CSV files
+|   |-- measure_reference.py                    Expected results of the measures
+|   |-- reference_totals.py                     Reference totals for the data model
+|   |-- report_test_reference.py                Expected results of the report tests
+|   |-- verify_artifact.py                      Checks the .pbix file and looks for private details
+|   `-- verify_raw_data.py                      Checks the files and prints reference totals
+|-- tests/                                      Automatic tests, also with wrong data
 |   |-- test_artifact.py
+|   |-- test_documentation.py
 |   |-- test_generator.py
 |   |-- test_measures.py
 |   `-- test_raw_data.py
-|-- .gitattributes                  How Git treats .csv and .pbix files
-|-- .gitignore                      Files that Git must not track
-|-- CLAUDE.md                       Project rules
-|-- LICENSE                         All rights reserved
-|-- README.md                       Project overview
-|-- pyproject.toml                  Settings of ruff and pytest
-`-- requirements-dev.txt            Packages for the tests
+|-- .gitattributes                              Same line endings on every computer
+|-- .gitignore                                  Files that Git must not track
+|-- CLAUDE.md                                   Project rules
+|-- LICENSE                                     All rights reserved
+|-- README.md                                   Project overview
+`-- pyproject.toml                              Test packages, and settings of ruff and pytest
 ```
-
-Git does not track empty folders, so an empty `.gitkeep` file was used in new folders. The one in `images` is no longer needed.
 
 ## 4. What each Power BI view is for
 

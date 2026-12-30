@@ -1,7 +1,7 @@
 """Calculate the expected results of all DAX measures in Objective 6.
 
 This script only reads the raw CSV files and applies the approved fixes.
-It prints two tables in the same order as dax/measure_checks.dax.
+It prints two tables in the same order as powerbi/dax/measure_checks.dax.
 Run from the project folder: python scripts/measure_reference.py
 """
 
@@ -49,21 +49,9 @@ TARGET_COLUMNS = [
     "YTD Growth %",
 ]
 
-# Approved totals from docs/03_data_design.md.
-APPROVED = {
-    "Net Sales": Decimal("60828227.05"),
-    "Total Cost": Decimal("43180135.93"),
-    "Gross Profit": Decimal("17648091.12"),
-    "Total Bills": 30388,
-    "Units Sold": 107618,
-    "Total Discount": Decimal("4413594.95"),
-}
-APPROVED_TARGETS = {
-    "Sales Target": Decimal("61012500.00"),
-    "Store Months Met": 247,
-    "Store Months Close": 131,
-    "Store Months Missed": 102,
-}
+# Measures of the full period that must equal an approved total in verify_raw_data.py.
+APPROVED_SALES = ["Net Sales", "Total Cost", "Gross Profit", "Total Bills", "Units Sold", "Total Discount"]
+APPROVED_TARGETS = ["Sales Target", "Store Months Met", "Store Months Close", "Store Months Missed"]
 
 
 # ---------- Load the data ----------
@@ -73,12 +61,16 @@ STORE_NAME = {row["store_id"]: row["store_name"] for row in STORES}
 PRODUCT_NAME = {row["product_id"]: row["product_name"] for row in PRODUCTS}
 CATEGORY = {row["product_id"]: row["category"] for row in PRODUCTS}
 SALES_BY_DAY = defaultdict(list)
+# The same rows for each filter value, so that a filter does not read every row again.
+SALES_BY_FILTER = defaultdict(list)
 for sale in SALES:
     sale["store"] = STORE_NAME[sale["store_id"]]
     sale["product"] = PRODUCT_NAME[sale["product_id"]]
     sale["category"] = CATEGORY[sale["product_id"]]
     sale["level"] = base.LEVELS[base.discount_order(sale)]
     SALES_BY_DAY[sale["sale_date"]].append(sale)
+    for name in ("store", "product", "category", "level"):
+        SALES_BY_FILTER[name, sale[name], sale["sale_date"]].append(sale)
 
 
 # ---------- Dates ----------
@@ -124,11 +116,14 @@ def divide(top, bottom):
 
 def get_sales(days, filters):
     """Return the sales rows of these days that pass every filter."""
+    if not filters:
+        return [row for day in days for row in SALES_BY_DAY.get(day, [])]
+    (column, value), *others = filters.items()
     return [
         row
         for day in days
-        for row in SALES_BY_DAY[day]
-        if all(row[column] == value for column, value in filters.items())
+        for row in SALES_BY_FILTER.get((column, value, day), [])
+        if all(row[name] == other for name, other in others)
     ]
 
 
@@ -334,11 +329,12 @@ def main():
     print(f"1 to 29 February 2024     {february + leap_day}")
     print()
 
+    approved = raw.APPROVED_TOTALS
     passed = (
-        all(full_sales[name] == value for name, value in APPROVED.items())
-        and all(full_target[name] == value for name, value in APPROVED_TARGETS.items())
+        all(full_sales[name] == approved[name] for name in APPROVED_SALES)
+        and all(full_target[name] == approved[name] for name in APPROVED_TARGETS)
         and round(full_sales["Profit Margin %"], 6) == Decimal("0.290130")
-        and year_2025["Net Sales LY"] == Decimal("29455764.55")
+        and year_2025["Net Sales LY"] == approved["Net Sales 2024"]
     )
     if not passed:
         raise SystemExit("FAIL  The totals do not equal the approved totals.")

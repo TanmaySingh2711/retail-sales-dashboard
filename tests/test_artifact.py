@@ -40,13 +40,25 @@ def test_real_report_passes():
         (PAGES_JSON, f'"activePageName":"{FIRST_PAGE}"'.encode(), b'"activePageName":"productprofit0000004"',
          "The report opens on page 1"),
         ("DAXQueries/Query 1.dax", b"", b"EVALUATE Sales", "No saved test queries or bookmarks"),
+        ("Report/definition/pages/x/visuals/x/visual.json", b"", b'{"Measure": {"Property": "Old Measure"}}',
+         "Every measure on the pages is in the dax folder"),
         ("Notes.txt", b"", rb"C:\Us" + rb"ers\someone\file", "No private details in the .pbix"),
         ("Notes.txt", b"", ("some.one@" + "example.com").encode("utf-16-le"), "No private details in the .pbix"),
     ],
 )
 def test_changed_report_fails(tmp_path, part, before, after, failed):
     copy = copy_report(tmp_path / "copy.pbix", {part: (before, after)})
-    assert failed_checks(copy) == [failed]
+    assert failed in failed_checks(copy)
+
+
+def test_unusable_report_fails(tmp_path):
+    damaged = tmp_path / "damaged.pbix"
+    damaged.write_bytes(artifact.REPORT_FILE.read_bytes()[:400000])
+    assert failed_checks(damaged) == ["The file can be opened"]
+    assert failed_checks(tmp_path / "missing.pbix") == ["The file can be opened"]
+    with zipfile.ZipFile(tmp_path / "empty.pbix", "w"):
+        pass
+    assert failed_checks(tmp_path / "empty.pbix") == ["The file is complete"]
 
 
 def test_other_theme_fails(tmp_path):

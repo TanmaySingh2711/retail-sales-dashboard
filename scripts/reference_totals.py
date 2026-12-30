@@ -1,7 +1,7 @@
 """Print the reference totals for the data model checks in Objective 5.
 
 This script only reads the raw CSV files. It uses the same planned fixes as
-verify_raw_data.py. The output has the same order as dax/model_checks.dax.
+verify_raw_data.py. The output has the same order as powerbi/dax/model_checks.dax.
 Run from the project folder: python scripts/reference_totals.py
 """
 
@@ -22,18 +22,18 @@ END_DATE = date(2025, 12, 31)
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 LEVELS = {1: "No discount", 2: "Up to 10%", 3: "Above 10% to 20%", 4: "Above 20%"}
 
-# Approved totals from docs/03_data_design.md.
-APPROVED_NET_SALES = Decimal("60828227.05")
-APPROVED_TARGET = Decimal("61012500.00")
-APPROVED_ROWS = 66206
-
 
 def load_clean_tables():
     """Read the CSV files, apply the planned fixes and drop unknown stores."""
-    products_raw = raw.read_csv("products.csv")[0]
-    stores_raw = raw.read_csv("stores.csv")[0]
-    targets_raw = raw.read_csv("targets.csv")[0]
-    sales_raw = raw.read_csv("sales.csv")[0]
+    tables = {}
+    for file_name in raw.COLUMNS:
+        tables[file_name], good_format = raw.read_csv(file_name)
+        if not good_format:
+            raise SystemExit(f"FAIL  {file_name} cannot be used. Run scripts/verify_raw_data.py.")
+    products_raw = tables["products.csv"]
+    stores_raw = tables["stores.csv"]
+    targets_raw = tables["targets.csv"]
+    sales_raw = tables["sales.csv"]
     product_ids = {row["product_id"] for row in products_raw}
     store_ids = {row["store_id"] for row in stores_raw}
 
@@ -84,6 +84,7 @@ def main():
         all_days.append(day)
         day += timedelta(days=1)
 
+    known_days = set(all_days)
     region_of = {row["store_id"]: row["region"] for row in stores}
     category_of = {row["product_id"]: row["category"] for row in products}
     net_region = Counter()
@@ -130,17 +131,18 @@ def main():
         show(6, name, days_of_type[name], net_day_type[name])
     show(7, "Sales without Products", sum(row["product_id"] not in category_of for row in sales))
     show(7, "Sales without Stores", sum(row["store_id"] not in region_of for row in sales))
-    show(7, "Sales without Date", sum(row["sale_date"] not in all_days for row in sales))
+    show(7, "Sales without Date", sum(row["sale_date"] not in known_days for row in sales))
     show(7, "Targets without Stores", sum(row["store_id"] not in region_of for row in targets))
-    show(7, "Targets without Date", sum(row["target_month"] not in all_days for row in targets))
+    show(7, "Targets without Date", sum(row["target_month"] not in known_days for row in targets))
     show(8, "Grand total", "", total_net, total_target)
 
+    approved = raw.APPROVED_TOTALS
     groups = [net_region, net_category, net_month, net_level, net_day_type]
     passed = (
-        len(sales) == APPROVED_ROWS
-        and all(sum(group.values()) == APPROVED_NET_SALES for group in groups)
-        and sum(target_region.values()) == APPROVED_TARGET
-        and sum(target_month.values()) == APPROVED_TARGET
+        len(sales) == approved["Sales rows"]
+        and all(sum(group.values()) == approved["Net Sales"] for group in groups)
+        and sum(target_region.values()) == approved["Sales Target"]
+        and sum(target_month.values()) == approved["Sales Target"]
     )
     print()
     if not passed:

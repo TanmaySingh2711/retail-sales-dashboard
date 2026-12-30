@@ -22,7 +22,7 @@ flowchart LR
     X --> D
 ```
 
-The code of every query is in the `powerquery/` folder, one `.pq` file per query with the same name.
+The code of every query is in the `powerbi/powerquery/` folder, one `.pq` file per query with the same name.
 
 ## 2. Queries
 
@@ -157,7 +157,6 @@ Other checks after loading on 30 December 2026:
 |---|---|
 | Column quality of the 4 loaded tables | 100% valid, 0% error and 0% empty in all 20 columns, for all rows |
 | Rows in Table view | Sales 66,206, Products 100, Stores 20, Targets 480 |
-| Model view | 4 tables and no relationships |
 | Code in the .pbix compared with the `.pq` files | The same code in all 12 queries. Only spaces and comments differ in Products and pDataFolder. |
 
 The checks use exact comparison. Data_Check adds money with decimal precision, because the normal precision in Power Query is floating point and could show a tiny difference that is not a real error.

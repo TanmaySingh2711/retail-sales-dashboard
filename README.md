@@ -6,7 +6,7 @@ A 4-page Power BI dashboard that helps a retail chain with 20 stores see its sal
 
 > **Note:** The company is fictional and the data is synthetic.
 
-![Executive Overview page with 2025 KPI cards, monthly sales and profit, and a comparison with last year](images/dashboard_1_overview.png)
+![Executive Overview page with 2025 KPI cards, monthly sales and profit, and a comparison with last year](docs/images/dashboard_1_overview.png)
 
 ## Key results
 
@@ -46,27 +46,27 @@ The first page, Executive Overview, is shown above. It answers how the business 
 
 Which stores are strong or weak, and which are growing or declining? The region chart can be opened down to state, city and store.
 
-![Store Performance page with sales by store, growth by store, sales by region and sales by store type](images/dashboard_2_stores.png)
+![Store Performance page with sales by store, growth by store, sales by region and sales by store type](docs/images/dashboard_2_stores.png)
 
 ### Target Tracking
 
 Which stores met or missed their targets, and in which months? The weakest stores are at the top.
 
-![Target Tracking page with a colour-coded matrix of target achievement for 20 stores and 12 months](images/dashboard_3_targets.png)
+![Target Tracking page with a colour-coded matrix of target achievement for 20 stores and 12 months](docs/images/dashboard_3_targets.png)
 
 ### Product and Profit
 
 Which categories and products earn profit, and how does the margin change with the discount level?
 
-![Product and Profit page with a scatter chart of categories, top and bottom 10 products, and margin by discount level](images/dashboard_4_products.png)
+![Product and Profit page with a scatter chart of categories, top and bottom 10 products, and margin by discount level](docs/images/dashboard_4_products.png)
 
 ## Skills shown
 
 | Skill | Where it is used |
 |---|---|
-| Data cleaning | 15 types of data problems fixed in Power Query: [cleaning](docs/04_power_query_cleaning.md), [code](powerquery) |
+| Data cleaning | 15 types of data problems fixed in Power Query: [cleaning](docs/04_power_query_cleaning.md), [code](powerbi/powerquery) |
 | Star schema | Two fact tables that share dimensions: [data model](docs/05_data_model.md) |
-| DAX measures | 23 business and 14 helper measures: [measures](docs/06_dax_measures.md), [code](dax) |
+| DAX measures | 23 business and 14 helper measures: [measures](docs/06_dax_measures.md), [code](powerbi/dax) |
 | Time comparison | Last year, growth and year to date: [measures](docs/06_dax_measures.md) |
 | Target tracking | Monthly targets compared with daily sales, for full months only: [measures](docs/06_dax_measures.md) |
 | Report design | Layout, colours, interactions and accessibility: [design](docs/07_dashboard_design.md) |
@@ -77,7 +77,7 @@ Which categories and products earn profit, and how does the margin change with t
 
 Sales (66,206 rows) and Targets (480 rows) are fact tables. They share the Stores and Date tables, and Products filters Sales only. This keeps daily sales and monthly targets separate, so no target is counted twice.
 
-![Data model with Sales and Targets connected to Stores and Date, and Products connected to Sales](images/data_model.png)
+![Data model with Sales and Targets connected to Stores and Date, and Products connected to Sales](docs/images/data_model.png)
 
 ## A DAX example
 
@@ -100,7 +100,7 @@ RETURN
 
 The raw files contain deliberate problems, such as duplicates, two date formats, prices stored as text and unknown stores. Power Query fixes them step by step. 40 sales rows with an unknown store are kept in a separate query and are not in the totals. Details are in [Power Query cleaning](docs/04_power_query_cleaning.md).
 
-![Power Query Editor with the query groups Raw, Clean and Checks, and the cleaned Sales table with 0% errors](images/power_query_steps.png)
+![Power Query Editor with the query groups Raw, Clean and Checks, and the cleaned Sales table with 0% errors](docs/images/power_query_steps.png)
 
 ## How the numbers were checked
 
@@ -133,16 +133,14 @@ retail-sales-dashboard/
 |-- .claude/      Safety rules for the AI assistant
 |-- .github/      The automatic checks on GitHub
 |-- data/raw/     4 raw CSV files
-|-- dax/          Measures, Date table, calculated columns and test queries
-|-- docs/         9 documents
-|-- images/       Screenshots
-|-- powerbi/      The report (.pbix) and its theme
-|-- powerquery/   Power Query code, one file per query
+|-- docs/         9 documents and the screenshots
+|-- powerbi/      The report (.pbix), its theme, the DAX code and the Power Query code
 |-- scripts/      Python scripts for the data and the checks
 |-- tests/        Automatic tests (pytest)
 |-- CLAUDE.md     Working rules for the AI assistant
 |-- LICENSE       All rights reserved
-`-- README.md
+|-- README.md
+`-- pyproject.toml
 ```
 
 ## How to open it
@@ -162,10 +160,10 @@ python scripts/verify_raw_data.py
 python scripts/verify_artifact.py
 ```
 
-The tests need two packages:
+The tests need two packages, and pip 25.1 or later to install them:
 
 ```text
-python -m pip install -r requirements-dev.txt
+python -m pip install --group dev
 python -m pytest
 ```
 

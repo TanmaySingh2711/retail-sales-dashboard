@@ -4,7 +4,7 @@
 
 ## 1. Where the measures are
 
-All 23 main measures are in one table named **_Measures**. It holds no data. The code is in `dax/measures.dax`, the checks are in `dax/measure_checks.dax`, and `scripts/measure_reference.py` calculates the expected results from the CSV files.
+All 23 main measures are in one table named **_Measures**. It holds no data. The code is in `powerbi/dax/measures.dax`, the checks are in `powerbi/dax/measure_checks.dax`, and `scripts/measure_reference.py` calculates the expected results from the CSV files.
 
 The table is made with **Home > Enter data**, so Power Query also shows a query named `_Measures`. It is not part of the cleaning, and all 47 checks in Data_Check still pass. Its only column is empty and hidden.
 
@@ -373,7 +373,7 @@ DIVIDE([Net Sales YTD] - [Net Sales YTD LY], [Net Sales YTD LY])
 
 ## 8. Check results
 
-`dax/measure_checks.dax` was run in Power BI Desktop on 30 December 2026. All 117 result rows were compared by script with `scripts/measure_reference.py`. **Differences: 0.** Each number below is both the DAX result and the Python result.
+`powerbi/dax/measure_checks.dax` was run in Power BI Desktop on 30 December 2026. All 117 result rows were compared by script with `scripts/measure_reference.py`. **Differences: 0.** Each number below is both the DAX result and the Python result.
 
 - Money totals and counts match exactly.
 - Percentages match to 6 decimals. They are shown here with 2 decimals.

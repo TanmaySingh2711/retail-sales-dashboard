@@ -13,7 +13,7 @@ erDiagram
     DATE ||--o{ TARGETS : "Date to target_month"
 ```
 
-![Model view in Power BI](../images/data_model.png)
+![Model view in Power BI](images/data_model.png)
 
 This is a star-style model. A star schema has one fact table in the middle and dimension tables around it. Here, two fact tables share dimensions. This is sometimes called a **galaxy or constellation schema**, made of two stars.
 
@@ -55,7 +55,7 @@ This is a star-style model. A star schema has one fact table in the middle and d
 
 ## 4. Date table
 
-The code is in `dax/date_table.dax`.
+The code is in `powerbi/dax/date_table.dax`.
 
 | Column | Example | Sorted by |
 |---|---|---|
@@ -77,7 +77,7 @@ The code is in `dax/date_table.dax`.
 
 ## 5. Calculated columns
 
-The code is in `dax/calculated_columns.dax`. Both columns are in Sales.
+The code is in `powerbi/dax/calculated_columns.dax`. Both columns are in Sales.
 
 | Column | Values | Sorted by |
 |---|---|---|
@@ -117,7 +117,7 @@ The code is in `dax/calculated_columns.dax`. Both columns are in Sales.
 
 ## 8. Check results
 
-`dax/model_checks.dax` was run in Power BI Desktop on 30 December 2026. All 55 result rows (90 numbers) were compared by script with `scripts/reference_totals.py`. **Differences: 0.** Each number below is both the DAX result and the Python result.
+`powerbi/dax/model_checks.dax` was run in Power BI Desktop on 30 December 2026. All 55 result rows (90 numbers) were compared by script with `scripts/reference_totals.py`. **Differences: 0.** Each number below is both the DAX result and the Python result.
 
 **Check 1: Row counts**
 

@@ -1,0 +1,164 @@
+// All 23 measures of the report. They are stored in the table _Measures.
+// Paste the whole file in DAX query view to add the measures to the model.
+// Each line that starts with /// becomes the description of the measure in Power BI.
+// Percentages are ratios, such as 0.29. The % format shows them as 29.0%.
+
+DEFINE
+
+    // ---------- 1 Base ----------
+
+    /// Sales value before discount.
+    MEASURE '_Measures'[Gross Sales] =
+        SUMX(Sales, Sales[quantity] * Sales[unit_price])
+
+    /// Total discount given to customers.
+    MEASURE '_Measures'[Total Discount] =
+        SUM(Sales[discount_amount])
+
+    /// Sales value after discount, without GST.
+    MEASURE '_Measures'[Net Sales] =
+        SUMX(Sales, Sales[quantity] * Sales[unit_price] - Sales[discount_amount])
+
+    /// Cost of the products sold.
+    MEASURE '_Measures'[Total Cost] =
+        SUMX(Sales, Sales[quantity] * Sales[unit_cost])
+
+    /// Money left from net sales after product cost.
+    MEASURE '_Measures'[Gross Profit] =
+        [Net Sales] - [Total Cost]
+
+    /// Number of items sold.
+    MEASURE '_Measures'[Units Sold] =
+        SUM(Sales[quantity])
+
+    /// Number of different bills.
+    MEASURE '_Measures'[Total Bills] =
+        DISTINCTCOUNT(Sales[bill_id])
+
+    /// Sales target for complete months. Blank when a product, category, discount level or part of a month is selected.
+    MEASURE '_Measures'[Sales Target] =
+        VAR SelectedDays = COUNTROWS('Date')
+        // All days of every month that has at least one selected day
+        VAR DaysInTheseMonths =
+            CALCULATE(
+                COUNTROWS('Date'),
+                REMOVEFILTERS('Date'),
+                VALUES('Date'[Year Month Key])
+            )
+        VAR HasCompleteMonths = SelectedDays = DaysInTheseMonths
+        // Discount Level is in Sales, so it needs ISFILTERED. A store or date also cross-filters Sales
+        VAR HasProductFilter =
+            ISCROSSFILTERED(Products) || ISFILTERED(Sales[Discount Level])
+        RETURN
+            IF(
+                HasCompleteMonths && NOT HasProductFilter,
+                SUM(Targets[sales_target])
+            )
+
+    // ---------- 2 Ratios ----------
+
+    /// Gross profit as a share of net sales.
+    MEASURE '_Measures'[Profit Margin %] =
+        DIVIDE([Gross Profit], [Net Sales])
+
+    /// Average net sales per bill.
+    MEASURE '_Measures'[Average Bill Value] =
+        DIVIDE([Net Sales], [Total Bills])
+
+    /// Discount as a share of gross sales.
+    MEASURE '_Measures'[Discount %] =
+        DIVIDE([Total Discount], [Gross Sales])
+
+    /// Average net sales per calendar day in the selection.
+    MEASURE '_Measures'[Average Daily Sales] =
+        DIVIDE([Net Sales], COUNTROWS('Date'))
+
+    // ---------- 3 Targets ----------
+
+    /// Net sales as a share of the sales target.
+    MEASURE '_Measures'[Target Achievement %] =
+        DIVIDE([Net Sales], [Sales Target])
+
+    /// Net sales minus sales target. A negative value means below target.
+    MEASURE '_Measures'[Target Gap] =
+        VAR TargetAmount = [Sales Target]
+        RETURN
+            IF(NOT ISBLANK(TargetAmount), [Net Sales] - TargetAmount)
+
+    /// Met is 100% of the target or more, Close is 90% to below 100%, and Missed is below 90%.
+    MEASURE '_Measures'[Target Status] =
+        VAR Achievement = [Target Achievement %]
+        RETURN
+            SWITCH(
+                TRUE(),
+                // This must be first, because DAX treats a blank as 0 when it compares numbers
+                ISBLANK(Achievement), BLANK(),
+                Achievement >= 1, "Met",
+                Achievement >= 0.9, "Close",
+                "Missed"
+            )
+
+    /// Number of store and month pairs that met the target.
+    MEASURE '_Measures'[Store Months Met] =
+        VAR StoreMonths =
+            SUMMARIZE(Targets, Stores[store_id], 'Date'[Year Month Key])
+        RETURN
+            IF(
+                NOT ISBLANK([Sales Target]),
+                COUNTROWS(FILTER(StoreMonths, [Target Status] = "Met"))
+            )
+
+    /// Number of store and month pairs that were close to the target.
+    MEASURE '_Measures'[Store Months Close] =
+        VAR StoreMonths =
+            SUMMARIZE(Targets, Stores[store_id], 'Date'[Year Month Key])
+        RETURN
+            IF(
+                NOT ISBLANK([Sales Target]),
+                COUNTROWS(FILTER(StoreMonths, [Target Status] = "Close"))
+            )
+
+    /// Number of store and month pairs that missed the target.
+    MEASURE '_Measures'[Store Months Missed] =
+        VAR StoreMonths =
+            SUMMARIZE(Targets, Stores[store_id], 'Date'[Year Month Key])
+        RETURN
+            IF(
+                NOT ISBLANK([Sales Target]),
+                COUNTROWS(FILTER(StoreMonths, [Target Status] = "Missed"))
+            )
+
+    // ---------- 4 Time ----------
+
+    /// Net sales in the same period last year. Blank for 2024 and when both years are selected.
+    MEASURE '_Measures'[Net Sales LY] =
+        IF(
+            HASONEVALUE('Date'[Year]),
+            CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+        )
+
+    /// Change in net sales compared with the same period last year.
+    MEASURE '_Measures'[YoY Growth %] =
+        DIVIDE([Net Sales] - [Net Sales LY], [Net Sales LY])
+
+    /// Net sales from 1 January to the last selected date. Blank when both years are selected.
+    MEASURE '_Measures'[Net Sales YTD] =
+        IF(
+            HASONEVALUE('Date'[Year]),
+            TOTALYTD([Net Sales], 'Date'[Date])
+        )
+
+    /// Net sales year to date for the same period last year.
+    MEASURE '_Measures'[Net Sales YTD LY] =
+        IF(
+            HASONEVALUE('Date'[Year]),
+            CALCULATE([Net Sales YTD], SAMEPERIODLASTYEAR('Date'[Date]))
+        )
+
+    /// Change in year-to-date net sales compared with last year.
+    MEASURE '_Measures'[YTD Growth %] =
+        DIVIDE([Net Sales YTD] - [Net Sales YTD LY], [Net Sales YTD LY])
+
+// A quick test. It shows the net sales of the full period
+EVALUATE
+    ROW("Net Sales", [Net Sales])

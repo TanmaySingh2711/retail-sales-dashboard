@@ -1,0 +1,242 @@
+// Checks for all measures, for DAX query view. It does not create any measures.
+// Result 1 shows sales and profit: checks 1, 2, 4, 5, 6, 7, 8 and 12.
+// Result 2 shows targets and time: checks 2, 3, 4, 9, 10 and 11.
+// scripts/measure_reference.py prints the same two tables.
+
+DEFINE
+    // Date periods for the edge cases in checks 10 and 11
+    VAR Periods =
+        SELECTCOLUMNS(
+            {
+                (10, 1, "One day: 15 Aug 2025", DATE(2025, 8, 15), DATE(2025, 8, 15)),
+                (10, 2, "Half a month: 1 to 15 Aug 2025", DATE(2025, 8, 1), DATE(2025, 8, 15)),
+                (10, 3, "One and a half months: 1 Aug to 15 Sep 2025", DATE(2025, 8, 1), DATE(2025, 9, 15)),
+                (11, 1, "2024 alone", DATE(2024, 1, 1), DATE(2024, 12, 31)),
+                (11, 2, "Both years together", DATE(2024, 1, 1), DATE(2025, 12, 31)),
+                (11, 3, "February 2025", DATE(2025, 2, 1), DATE(2025, 2, 28)),
+                (11, 4, "One day: 28 Feb 2025", DATE(2025, 2, 28), DATE(2025, 2, 28)),
+                (11, 5, "One day: 10 Mar 2025", DATE(2025, 3, 10), DATE(2025, 3, 10))
+            },
+            "@Check", [Value1], "@Sort", [Value2], "@Item", [Value3], "@From", [Value4], "@To", [Value5]
+        )
+
+// ---------- Result 1: sales and profit ----------
+EVALUATE
+    UNION(
+        // Check 1: full period
+        ROW(
+            "Check", 1, "Sort", 0, "Item", "Full period",
+            "Days", COUNTROWS('Date'),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 2: by year
+        SELECTCOLUMNS(
+            VALUES('Date'[Year]),
+            "Check", 2, "Sort", 'Date'[Year], "Item", FORMAT('Date'[Year], "0"),
+            "Days", CALCULATE(COUNTROWS('Date')),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 4: by store for 2025
+        CALCULATETABLE(
+            SELECTCOLUMNS(
+                VALUES(Stores[Store]),
+                "Check", 4, "Sort", 0, "Item", Stores[Store],
+                "Days", CALCULATE(COUNTROWS('Date')),
+                "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+                "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+                "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+                "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+            ),
+            'Date'[Year] = 2025
+        ),
+
+        // Check 5: by category
+        SELECTCOLUMNS(
+            VALUES(Products[Category]),
+            "Check", 5, "Sort", 0, "Item", Products[Category],
+            "Days", CALCULATE(COUNTROWS('Date')),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 6: top 10 and bottom 10 products by gross profit. Sort is the rank
+        SELECTCOLUMNS(
+            UNION(
+                TOPN(10, VALUES(Products[Product]), [Gross Profit], DESC),
+                TOPN(10, VALUES(Products[Product]), [Gross Profit], ASC)
+            ),
+            "Check", 6, "Sort", RANKX(ALL(Products[Product]), [Gross Profit]), "Item", Products[Product],
+            "Days", CALCULATE(COUNTROWS('Date')),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 7: by discount level
+        SELECTCOLUMNS(
+            VALUES(Sales[Discount Level]),
+            "Check", 7, "Sort", CALCULATE(MIN(Sales[Discount Level Order])), "Item", Sales[Discount Level],
+            "Days", CALCULATE(COUNTROWS('Date')),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 8: by day type
+        SELECTCOLUMNS(
+            VALUES('Date'[Day Type]),
+            "Check", 8, "Sort", 0, "Item", 'Date'[Day Type],
+            "Days", CALCULATE(COUNTROWS('Date')),
+            "Gross Sales", [Gross Sales], "Total Discount", [Total Discount], "Net Sales", [Net Sales],
+            "Total Cost", [Total Cost], "Gross Profit", [Gross Profit], "Profit Margin %", [Profit Margin %],
+            "Discount %", [Discount %], "Units Sold", [Units Sold], "Total Bills", [Total Bills],
+            "Average Bill Value", [Average Bill Value], "Average Daily Sales", [Average Daily Sales]
+        ),
+
+        // Check 12: this must be higher than Total Bills in check 1
+        ROW(
+            "Check", 12, "Sort", 0, "Item", "Sum of bills by category",
+            "Days", BLANK(), "Gross Sales", BLANK(), "Total Discount", BLANK(),
+            "Net Sales", BLANK(), "Total Cost", BLANK(), "Gross Profit", BLANK(),
+            "Profit Margin %", BLANK(), "Discount %", BLANK(), "Units Sold", BLANK(),
+            "Total Bills", SUMX(VALUES(Products[Category]), [Total Bills]), "Average Bill Value", BLANK(), "Average Daily Sales", BLANK()
+        )
+    )
+ORDER BY [Check], [Sort], [Item]
+
+// ---------- Result 2: targets and time ----------
+EVALUATE
+    UNION(
+        // Check 2: by year
+        SELECTCOLUMNS(
+            VALUES('Date'[Year]),
+            "Check", 2, "Sort", 'Date'[Year], "Item", FORMAT('Date'[Year], "0"),
+            "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+            "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+            "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+            "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+            "YTD Growth %", [YTD Growth %]
+        ),
+
+        // Check 3: by month
+        SELECTCOLUMNS(
+            SUMMARIZE('Date', 'Date'[Year Month Key], 'Date'[Year Month]),
+            "Check", 3, "Sort", 'Date'[Year Month Key], "Item", 'Date'[Year Month],
+            "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+            "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+            "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+            "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+            "YTD Growth %", [YTD Growth %]
+        ),
+
+        // Check 4: by store for 2025
+        CALCULATETABLE(
+            SELECTCOLUMNS(
+                VALUES(Stores[Store]),
+                "Check", 4, "Sort", 0, "Item", Stores[Store],
+                "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+                "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+                "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+                "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+                "YTD Growth %", [YTD Growth %]
+            ),
+            'Date'[Year] = 2025
+        ),
+
+        // Check 9: store months for the full period
+        ROW(
+            "Check", 9, "Sort", 0, "Item", "Full period",
+            "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+            "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+            "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+            "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+            "YTD Growth %", [YTD Growth %]
+        ),
+
+        // Checks 10 and 11: date periods from the list above
+        SELECTCOLUMNS(
+            Periods,
+            "Check", [@Check], "Sort", [@Sort], "Item", [@Item],
+            "Net Sales", CALCULATE([Net Sales], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Sales Target", CALCULATE([Sales Target], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Target Achievement %", CALCULATE([Target Achievement %], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Target Gap", CALCULATE([Target Gap], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Target Status", CALCULATE([Target Status], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Store Months Met", CALCULATE([Store Months Met], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Store Months Close", CALCULATE([Store Months Close], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Store Months Missed", CALCULATE([Store Months Missed], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Net Sales LY", CALCULATE([Net Sales LY], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "YoY Growth %", CALCULATE([YoY Growth %], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Net Sales YTD", CALCULATE([Net Sales YTD], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "Net Sales YTD LY", CALCULATE([Net Sales YTD LY], DATESBETWEEN('Date'[Date], [@From], [@To])),
+            "YTD Growth %", CALCULATE([YTD Growth %], DATESBETWEEN('Date'[Date], [@From], [@To]))
+        ),
+
+        // Check 10: weekends only
+        CALCULATETABLE(
+            ROW(
+                "Check", 10, "Sort", 4, "Item", "Weekends only",
+                "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+                "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+                "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+                "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+                "YTD Growth %", [YTD Growth %]
+            ),
+            'Date'[Day Type] = "Weekend"
+        ),
+
+        // Check 10: one category
+        CALCULATETABLE(
+            ROW(
+                "Check", 10, "Sort", 5, "Item", "One category in 2025",
+                "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+                "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+                "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+                "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+                "YTD Growth %", [YTD Growth %]
+            ),
+            'Date'[Year] = 2025,
+            Products[Category] = "Grocery"
+        ),
+
+        // Check 10: one product
+        CALCULATETABLE(
+            ROW(
+                "Check", 10, "Sort", 6, "Item", "One product in 2025",
+                "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+                "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+                "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+                "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+                "YTD Growth %", [YTD Growth %]
+            ),
+            'Date'[Year] = 2025,
+            Products[Product] = "Basmati Rice 5 kg"
+        ),
+
+        // Check 10: one discount level
+        CALCULATETABLE(
+            ROW(
+                "Check", 10, "Sort", 7, "Item", "One discount level in 2025",
+                "Net Sales", [Net Sales], "Sales Target", [Sales Target], "Target Achievement %", [Target Achievement %],
+                "Target Gap", [Target Gap], "Target Status", [Target Status], "Store Months Met", [Store Months Met],
+                "Store Months Close", [Store Months Close], "Store Months Missed", [Store Months Missed], "Net Sales LY", [Net Sales LY],
+                "YoY Growth %", [YoY Growth %], "Net Sales YTD", [Net Sales YTD], "Net Sales YTD LY", [Net Sales YTD LY],
+                "YTD Growth %", [YTD Growth %]
+            ),
+            'Date'[Year] = 2025,
+            Sales[Discount Level] = "Up to 10%"
+        )
+    )
+ORDER BY [Check], [Sort], [Item]

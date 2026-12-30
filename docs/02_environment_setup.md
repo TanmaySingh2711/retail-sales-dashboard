@@ -41,18 +41,26 @@ retail-sales-dashboard/
 |-- dax/                            DAX code used in the model
 |   |-- calculated_columns.dax      Discount Level and its sort order
 |   |-- date_table.dax              The Date table
-|   `-- model_checks.dax            Checks for DAX query view
+|   |-- formatting_measures.dax     7 helper measures for the report pages
+|   |-- measure_checks.dax          Checks for the measures
+|   |-- measures.dax                The 23 main measures
+|   `-- model_checks.dax            Checks for the data model
 |-- docs/
 |   |-- 01_project_definition.md    Business questions and KPIs
 |   |-- 02_environment_setup.md     This file
 |   |-- 03_data_design.md           Data dictionary, problems and reference totals
 |   |-- 04_power_query_cleaning.md  Cleaning rules and check results
-|   `-- 05_data_model.md            Tables, relationships and model checks
+|   |-- 05_data_model.md            Tables, relationships and model checks
+|   |-- 06_dax_measures.md          Measures, rules for blanks and check results
+|   `-- 07_dashboard_design.md      Pages, visuals, colours and interactions
 |-- images/                         Screenshots for the README
+|   |-- dashboard_1_overview.png, dashboard_2_stores.png
+|   |-- dashboard_3_targets.png, dashboard_4_products.png
 |   |-- data_model.png
 |   `-- power_query_steps.png
 |-- powerbi/
-|   `-- retail_sales_dashboard.pbix The Power BI report
+|   |-- retail_sales_dashboard.pbix The Power BI report
+|   `-- retail_theme.json           Colours, fonts and visual style
 |-- powerquery/                     Power Query code, one file per query
 |   |-- pDataFolder.pq
 |   |-- Sales_Raw.pq, Products_Raw.pq, Stores_Raw.pq, Targets_Raw.pq
@@ -61,6 +69,7 @@ retail-sales-dashboard/
 |   `-- Data_Check.pq
 |-- scripts/
 |   |-- generate_data.py            Creates the raw CSV files
+|   |-- measure_reference.py        Expected results of the measures
 |   |-- reference_totals.py         Reference totals for the data model
 |   `-- verify_raw_data.py          Checks the files and prints reference totals
 |-- .gitattributes                  How Git treats .csv and .pbix files

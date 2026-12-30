@@ -1,0 +1,62 @@
+// 7 helper measures for the report pages. They are stored in _Measures, folder 5 Formatting.
+// They only support the visuals. They do not change the 23 main measures.
+// The colours are the same as in powerbi/retail_theme.json.
+
+DEFINE
+
+    /// Background colour for the target status: green for Met, amber for Close, red for Missed.
+    MEASURE '_Measures'[Status Color] =
+        SWITCH(
+            [Target Status],
+            "Met", "#C6E7CF",
+            "Close", "#FFE3A3",
+            "Missed", "#F6C1BC"
+        )
+
+    /// Bar colour for growth: teal for growth and red for decline.
+    MEASURE '_Measures'[Growth Color] =
+        IF([YoY Growth %] < 0, "#B42318", "#0F766E")
+
+    /// Bar colour for gross profit: dark blue for profit and red for loss.
+    MEASURE '_Measures'[Profit Color] =
+        IF([Gross Profit] < 0, "#B42318", "#1F3A5F")
+
+    /// Profit margin of all products together. It ignores filters on products and categories.
+    MEASURE '_Measures'[Company Margin %] =
+        CALCULATE([Profit Margin %], REMOVEFILTERS(Products))
+
+    /// Average net sales of all categories. It ignores filters on products and categories.
+    MEASURE '_Measures'[Average Category Sales] =
+        CALCULATE(
+            AVERAGEX(VALUES(Products[Category]), [Net Sales]),
+            REMOVEFILTERS(Products)
+        )
+
+    /// Shows whether a category has sales above the category average and a margin below the company margin.
+    MEASURE '_Measures'[Category Flag] =
+        VAR IsHighSales = [Net Sales] > [Average Category Sales]
+        VAR IsLowMargin = [Profit Margin %] < [Company Margin %]
+        RETURN
+            IF(
+                NOT ISBLANK([Net Sales]),
+                IF(IsHighSales && IsLowMargin, "High sales, low margin", "Other")
+            )
+
+    /// Marker colour for categories: red for high sales with low margin, dark blue for the others.
+    MEASURE '_Measures'[Category Color] =
+        IF([Category Flag] = "High sales, low margin", "#B42318", "#1F3A5F")
+
+// A quick test for 2025. Electronics and Grocery must have the flag "High sales, low margin"
+EVALUATE
+    CALCULATETABLE(
+        ADDCOLUMNS(
+            VALUES(Products[Category]),
+            "Net Sales", [Net Sales],
+            "Average Category Sales", [Average Category Sales],
+            "Profit Margin %", [Profit Margin %],
+            "Company Margin %", [Company Margin %],
+            "Category Flag", [Category Flag]
+        ),
+        'Date'[Year] = 2025
+    )
+ORDER BY [Net Sales] DESC

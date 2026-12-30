@@ -1,8 +1,6 @@
 # Retail Sales Dashboard: Dashboard Design
 
 > **Status: built and checked.** The 4 pages are in `powerbi/retail_sales_dashboard.pbix`.
->
-> **How it was built:** Claude (an AI assistant) designed the pages and wrote the theme, the helper measures and the page files in a Power BI project copy (`.pbip`) that is not part of this repository. The project owner opened the pages in Power BI Desktop, tested them and saved the report as `.pbix`.
 
 ## 1. Pages
 

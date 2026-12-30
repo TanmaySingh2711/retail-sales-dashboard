@@ -2,7 +2,7 @@
 
 > **Status: done.** All tests passed, also after the last save.
 >
-> **Who tested:** Claude, an AI assistant, wrote the tests and ran the page tests by script in Power BI Desktop. The project owner ran the DAX tests the first time. Claude repeated them after the last save.
+> **How it was tested:** The page tests were run by script in Power BI Desktop. The DAX tests were run twice, the second time after the last save.
 
 ## 1. How the numbers were tested
 

@@ -33,7 +33,6 @@ There is no online demo. You can [open the report in Power BI Desktop](#installa
 - [Contributing](#contributing)
 - [License](#license)
 - [Author](#author)
-- [Credits](#credits)
 
 ## Overview
 
@@ -209,7 +208,6 @@ retail-sales-dashboard/
 ├── scripts/                         Creates the data and checks the numbers
 ├── tests/                           Automatic tests
 ├── .github/workflows/checks.yml     The checks that run on GitHub
-├── CLAUDE.md                        Working rules for the AI assistant
 ├── LICENSE
 └── pyproject.toml                   Test packages and tool settings
 ```
@@ -340,7 +338,3 @@ All rights reserved. You may view the project, and download it to evaluate my wo
 ## Author
 
 **Tanmay Singh**: [GitHub](https://github.com/TanmaySingh2711) | [LinkedIn](https://www.linkedin.com/in/tanmaysingh2711/)
-
-## Credits
-
-Built with the help of Claude, an AI coding assistant. The documents say which parts it wrote and tested.

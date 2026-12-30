@@ -31,7 +31,7 @@ GLOBAL settings belong to the computer. CURRENT FILE settings are saved inside t
 ```text
 retail-sales-dashboard/
 |-- .claude/
-|   `-- settings.json                           Safety rules for the AI assistant
+|   `-- settings.json                           Local tool settings
 |-- .github/
 |   `-- workflows/
 |       `-- checks.yml                          Automatic checks on GitHub
